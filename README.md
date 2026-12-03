@@ -17,9 +17,11 @@
 
 ## 使用方法
 
-1. 打开 https://201114xuqiuxu-eng.github.io/muse-video-prompts/ 或直接打开 `index.html`
+1. 在线打开（不用下载）：https://cdn.jsdelivr.net/gh/201114xuqiuxu-eng/muse-video-prompts@main/index.html
 2. 搜一个主题，比如“人文”“苏联”“古风”
 3. 点一条提示词，复制后粘贴到 Muse 里生成视频
+
+也可以直接打开 `index.html`，或通过 GitHub 原生链接打开：https://raw.githubusercontent.com/201114xuqiuxu-eng/muse-video-prompts/main/index.html
 
 也可以通过 jsDelivr 按需加载分块数据，例如：
 `https://cdn.jsdelivr.net/gh/201114xuqiuxu-eng/muse-video-prompts@main/assets/core-1.js`

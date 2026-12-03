@@ -15,13 +15,16 @@
 - 原来的 914 条精选提示词保留各自的原授权和原作者信息，见挑选页页脚。
 - 提示词是随机组合生成的，极少数搭配会有点怪，挑的时候跳过就行。
 
-## 使用方法
+## 使用方法（在线打开成网页）
 
-1. 在线打开（不用下载）：https://cdn.jsdelivr.net/gh/201114xuqiuxu-eng/muse-video-prompts@main/index.html
-2. 搜一个主题，比如“人文”“苏联”“古风”
-3. 点一条提示词，复制后粘贴到 Muse 里生成视频
+1. 先在仓库 Settings → Pages 里打开 GitHub Pages（Branch 选 main，文件夹选根目录 /(root)，点 Save），等几分钟
+2. 再打开这个链接，就是可以正常用的挑选页：https://201114xuqiuxu-eng.github.io/muse-video-prompts/
+3. 搜一个主题，比如“人文”“苏联”“古风”
+4. 点一条提示词，复制后粘贴到 Muse 里生成视频
 
-也可以直接打开 `index.html`，或通过 GitHub 原生链接打开：https://raw.githubusercontent.com/201114xuqiuxu-eng/muse-video-prompts/main/index.html
+也可以直接把仓库下载下来，在电脑或手机上打开 `index.html`。
 
-也可以通过 jsDelivr 按需加载分块数据，例如：
-`https://cdn.jsdelivr.net/gh/201114xuqiuxu-eng/muse-video-prompts@main/assets/core-1.js`
+## 注意：下面这两个链接不要直接点开当网页用
+
+- jsDelivr 的 index.html 链接和 GitHub 的 raw 链接（raw.githubusercontent.com/…/index.html）打开后只会显示一堆代码，那是给程序下载文件用的，不是给人打开的网页。
+- 分块数据是通过 jsDelivr 按需加载的，例如：`https://cdn.jsdelivr.net/gh/201114xuqiuxu-eng/muse-video-prompts@main/assets/core-1.js`

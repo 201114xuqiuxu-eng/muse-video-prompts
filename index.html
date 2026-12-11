@@ -11,46 +11,44 @@
 <title>提示词挑选页</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme: light dark;
-    --bg:#f6f3ec; --surface:#fffdf8; --surface2:#efe9dc; --ink:#1e2422; --ink2:#5a625d;
-    --line:#ddd5c3; --accent:#c73e1d; --accent-ink:#fff; --teal:#0e6b5c; --gold:#a97b12;
-    --chip:#fffdf8; --shadow:0 1px 2px rgba(30,36,34,.06),0 8px 24px rgba(30,36,34,.06);
-    --radius:14px;
+    --bg:#f4f5f3; --surface:#ffffff; --surface2:#eceee9; --ink:#181c19; --ink2:#5b655e;
+    --line:#dde1da; --accent:#d9510b; --accent-ink:#ffffff; --teal:#0b7a5c; --gold:#a87c0d;
+    --chip:#ffffff; --shadow:0 1px 2px rgba(24,28,25,.05);
+    --radius:10px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#14181a; --surface:#1d2326; --surface2:#262e31; --ink:#ece7da; --ink2:#a8aea9;
-      --line:#394247; --accent:#e85d3d; --accent-ink:#fff; --teal:#3ec2ab; --gold:#d9a83e;
-      --chip:#1d2326; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+      --bg:#101312; --surface:#1a1e1b; --surface2:#252a26; --ink:#edf0ec; --ink2:#a4ada5;
+      --line:#353c36; --accent:#f07a35; --accent-ink:#ffffff; --teal:#45c4a3; --gold:#dfa83c;
+      --chip:#1a1e1b; --shadow:0 1px 2px rgba(0,0,0,.35);
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+    font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
   button,[role="button"],select,input{min-height:2.25rem}
   button{font:inherit;cursor:pointer}
   a{color:var(--teal)}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 18px 64px}
 
   /* ---------- 头部 ---------- */
-  header{padding:28px 0 6px}
-  .kicker{font-size:12.5px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 8px}
-  h1{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(28px,5.4vw,44px);line-height:1.15;margin:0 0 10px}
-  .lede{color:var(--ink2);max-width:44em;margin:0 0 6px;font-size:15.5px}
+  header{padding:30px 0 2px}
+  h1{font-weight:900;font-size:clamp(27px,4.8vw,40px);line-height:1.2;letter-spacing:.01em;margin:0 0 10px}
+  h1 .total{color:var(--accent)}
+  .lede{color:var(--ink2);max-width:46em;margin:0;font-size:15.5px}
   .lede strong{color:var(--ink)}
-  .source{font-size:13px;color:var(--ink2);margin:10px 0 0}
-  .source a{font-weight:500}
-  .stats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:13.5px;box-shadow:var(--shadow)}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 2px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px}
   .stat b{font-size:16px;margin-right:3px}
   .loadbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--surface);
-    border:1px solid var(--line);border-radius:10px;padding:8px 13px;margin:12px 0 0;
-    font-size:13.5px;color:var(--ink2);box-shadow:var(--shadow)}
+    border:1px solid var(--line);border-radius:8px;padding:8px 13px;margin:12px 0 0;
+    font-size:13.5px;color:var(--ink2)}
   .loadbar b{color:var(--ink);font-variant-numeric:tabular-nums}
   .loadbar .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);
     animation:loadpulse 1.1s ease-in-out infinite}
@@ -59,22 +57,41 @@
   .loadbar .fill{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .25s ease}
   .loadbar .retrybtn{flex:none;border:1.5px solid var(--accent);background:transparent;color:var(--accent);
     border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700;min-height:2rem}
+  .loadbar.paused .dot{animation:none;opacity:.45}
+  .loadbar .loadallbtn{flex:none;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink);
+    border-radius:8px;padding:5px 14px;font-size:13.5px;font-weight:700;min-height:2rem}
+  .moderow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 2px 0;font-size:13px;color:var(--ink2)}
+  .moderow b{color:var(--ink)}
+  .moderow .modebtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:3px 12px;font-size:12.5px;min-height:1.9rem}
+  .moderow .modebtn:hover{border-color:var(--accent);color:var(--accent)}
   @media (prefers-reduced-motion: reduce){.loadbar .dot{animation:none}.loadbar .fill{transition:none}}
 
-  .howto{background:var(--surface);border:1px solid var(--line);
-    border-radius:var(--radius);padding:14px 18px;margin:18px 0 4px;box-shadow:var(--shadow)}
-  .howto h2{font-size:15px;margin:0 0 6px}
-  .howto ol{margin:0;padding-left:1.3em;color:var(--ink2);font-size:14px}
-  .howto ol b{color:var(--ink)}
+  /* ---------- 三步用法 ---------- */
+  .steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;margin:18px 0 0}
+  .step{display:flex;gap:11px;align-items:flex-start;min-width:0}
+  .step-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);
+    font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .step-t{font-weight:700;font-size:16px;margin:0;line-height:1.35}
+  .step-d{color:var(--ink2);font-size:13.5px;margin:2px 0 0;line-height:1.5}
+  .arrow{color:var(--ink2);font-size:18px;font-weight:700}
+  @media (max-width:640px){
+    .steps{grid-template-columns:1fr;gap:12px}
+    .arrow{display:none}
+  }
+  .tips{font-size:13.5px;color:var(--ink2);margin:10px 2px 0}
+  .tips b{color:var(--ink)}
 
   /* ---------- 工具栏 ---------- */
-  .toolbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0 10px;
+  .toolbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0;
     border-bottom:1px solid var(--line);margin-top:14px}
-  .toolbar.is-collapsed{padding:8px 0;box-shadow:0 8px 18px rgba(30,36,34,.09)}
+  .toolbar.is-collapsed{padding:8px 0;box-shadow:0 8px 18px rgba(24,28,25,.08)}
   .toolbar-top{display:flex;gap:8px;align-items:stretch}
   .toolbar-top .searchbox{flex:1 1 auto;min-width:0}
   .toolbar-toggle{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
-    border-radius:12px;padding:0 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    border-radius:10px;padding:0 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   .toolbar-toggle:hover{border-color:var(--ink)}
   .toolbar-toggle .chev{font-size:11px;line-height:1}
   .toolbar-body{margin-top:2px}
@@ -84,17 +101,15 @@
   .collapsed-hint{display:none;margin:7px 0 0;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .toolbar.is-collapsed .collapsed-hint{display:block}
   .collapsed-hint b{color:var(--ink)}
-  .searchrow{display:flex;gap:8px;flex-wrap:wrap}
-  .resultline{scroll-margin-top:82px}
   .searchbox{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--surface);
-    border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+    border:1.5px solid var(--line);border-radius:10px;padding:0 12px}
   .searchbox:focus-within{border-color:var(--teal)}
   .searchbox svg{flex:none;color:var(--ink2)}
   .searchbox input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;
     padding:9px 0;outline:none;min-width:0}
   .searchbox input::placeholder{color:var(--ink2)}
   .clearbtn{border:0;background:transparent;color:var(--ink2);font-size:13px;padding:4px 6px;display:none}
-  select{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;
+  select{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;
     font:inherit;font-size:14px;padding:8px 10px;max-width:100%}
   .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
   .quick span{font-size:13px;color:var(--ink2);margin-right:2px}
@@ -109,17 +124,43 @@
   .catbtn[aria-pressed="true"] .n{color:var(--bg);opacity:.75}
   .favbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   .favbtn[aria-pressed="true"] .n{color:#fff;opacity:.8}
-  .resultline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 10px;flex-wrap:wrap}
+
+  /* ---------- 组合标签 ---------- */
+  .facetbox{margin-top:10px;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;background:var(--surface)}
+  @media (max-width:700px){
+    .facetbox{max-height:52vh;max-height:52dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+  }
+  .facet-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .facet-title{font-weight:700;font-size:15px}
+  .facet-note{font-size:12.5px;color:var(--ink2)}
+  .selfacets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  .selfacets:empty{display:none}
+  .facetcombo{margin:7px 0 0;font-size:13px;color:var(--ink2)}
+  .facetcombo:empty{display:none}
+  .facetcombo b{color:var(--ink)}
+  .facetgrid{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  .fgroup{font-size:12px;color:var(--ink2);font-weight:700;margin:2px 0 2px 8px}
+  .fgroup:first-child{margin-left:0}
+  .fchip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;
+    padding:4px 11px;font-size:13px;min-height:2rem}
+  .fchip .n{color:var(--ink2);font-size:12px;margin-left:4px}
+  .fchip:hover{border-color:var(--teal);color:var(--teal)}
+  .fchip.zero{opacity:.45}
+  .fchip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .fchip.on:hover{color:#fff}
+  .fchip.on .n{color:#fff;opacity:.8}
+  .facetclear{border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:700;padding:4px 6px;min-height:2rem}
+  .resultline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 10px;flex-wrap:wrap;scroll-margin-top:82px}
   .resultline p{margin:0;color:var(--ink2);font-size:14px}
   .resultline p b{color:var(--ink);font-size:16px}
 
   /* ---------- 卡片 ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
   @media (max-width:560px){.grid{grid-template-columns:1fr}}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:16px 16px 13px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow)}
   .cardtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-  .card h3{font-family:"Noto Serif SC",serif;font-size:17.5px;font-weight:900;line-height:1.35;margin:0}
+  .card h3{font-size:17px;font-weight:700;line-height:1.4;margin:0}
   .idtag{font-size:11.5px;color:var(--ink2);white-space:nowrap;padding-top:4px;font-variant-numeric:tabular-nums}
   .meta{display:flex;flex-wrap:wrap;gap:5px;font-size:12.5px}
   .tag{background:var(--surface2);border-radius:6px;padding:2.5px 8px;color:var(--ink2);white-space:nowrap}
@@ -131,7 +172,7 @@
   .preview{font-size:13.5px;color:var(--ink2);line-height:1.65;margin:0;
     display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
   .cardfoot{margin-top:auto;display:flex;gap:7px;flex-wrap:wrap;padding-top:4px}
-  .btn{border-radius:10px;padding:7px 14px;font-size:14px;font-weight:500;border:1.5px solid var(--line);
+  .btn{border-radius:8px;padding:7px 14px;font-size:14px;font-weight:500;border:1.5px solid var(--line);
     background:var(--surface);color:var(--ink);min-height:2.5rem;display:inline-flex;align-items:center;gap:6px}
   .btn:hover{border-color:var(--ink)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -141,25 +182,32 @@
   .empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:44px 20px;text-align:center;color:var(--ink2)}
   .empty b{color:var(--ink);display:block;font-size:16px;margin-bottom:6px}
   .morewrap{text-align:center;margin-top:22px}
-  .morebtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;
+  .morebtn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:10px;
     padding:10px 34px;font-size:15px;font-weight:700;min-height:3rem}
   .morebtn:hover{background:var(--ink);color:var(--bg)}
 
-  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--ink2)}
+  /* ---------- 问答 ---------- */
+  .faq{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+  .faq h2{font-size:18px;font-weight:900;margin:0 0 12px}
+  .faq p{margin:0 0 12px;color:var(--ink2);font-size:14px;max-width:52em}
+  .faq p:last-child{margin-bottom:0}
+  .faq p b{color:var(--ink)}
+
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--ink2)}
   footer p{margin:0 0 6px}
 
   /* ---------- 详情弹层 ---------- */
-  .overlay{position:fixed;inset:0;background:rgba(10,14,13,.55);z-index:50;display:none;
+  .overlay{position:fixed;inset:0;background:rgba(10,14,12,.55);z-index:50;display:none;
     align-items:flex-end;justify-content:center}
   .overlay.open{display:flex}
   .sheet{background:var(--surface);color:var(--ink);width:min(760px,100%);max-height:92dvh;overflow:auto;
-    border-radius:18px 18px 0 0;padding:22px 20px 26px}
-  @media (min-width:700px){.overlay{align-items:center;padding:20px}.sheet{border-radius:18px}}
-  .sheet h2{font-family:"Noto Serif SC",serif;font-size:21px;line-height:1.35;margin:0 34px 4px 0}
+    border-radius:14px 14px 0 0;padding:22px 20px 26px}
+  @media (min-width:700px){.overlay{align-items:center;padding:20px}.sheet{border-radius:14px}}
+  .sheet h2{font-size:21px;font-weight:900;line-height:1.35;margin:0 34px 4px 0}
   .sheet .en{color:var(--ink2);font-size:13.5px;margin:0 0 10px}
   .closebtn{position:sticky;top:0;float:right;border:1px solid var(--line);background:var(--surface);
     border-radius:999px;width:38px;height:38px;font-size:17px;line-height:1;z-index:2}
-  .fulltext{background:var(--surface2);border-radius:12px;padding:15px 16px;font-size:14px;line-height:1.75;
+  .fulltext{background:var(--surface2);border-radius:10px;padding:15px 16px;font-size:14px;line-height:1.75;
     white-space:pre-wrap;word-break:break-word;margin:12px 0;max-height:52dvh;overflow:auto}
   .sheetfoot{display:flex;gap:8px;flex-wrap:wrap}
   .sheetfoot .btn{flex:1;justify-content:center;min-width:150px}
@@ -170,38 +218,103 @@
     transition:transform .25s ease,opacity .25s ease;pointer-events:none;box-shadow:var(--shadow);max-width:92vw;text-align:center}
   .toast.show{transform:translate(-50%,0);opacity:1}
   @media (prefers-reduced-motion: reduce){.toast{transition:none}html{scroll-behavior:auto}}
+
+.dlbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1.5px solid var(--accent);border-radius:var(--radius);padding:12px 16px;margin:14px 0 0}
+.dlbar .dlmain{flex:1 1 260px}
+.dlbar .dlt{font-weight:900;font-size:16.5px}
+.dlbar .dld{color:var(--ink2);font-size:13.5px;margin-top:2px;line-height:1.5}
+.dlbtn{flex:none;border:0;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:11px 20px;font-size:16px;font-weight:900;min-height:2.75rem;cursor:pointer}
+.dlbtn.secondary{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.dlbtn:disabled{opacity:.55;cursor:default}
+.dlpanel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:14px 0 0}
+.dlpanel h2{font-size:17px;margin:0 0 4px}
+.dlpanel .dlnote{font-size:13px;color:var(--ink2);margin:0 0 10px;line-height:1.6}
+.dlrow{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.dlrow .nm{flex:1 1 auto}
+.dlrow .sz{color:var(--ink2);font-size:13px;white-space:nowrap}
+.dlrow button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.dlrow button:disabled{opacity:.55;cursor:default}
+.dlprogress{font-size:13.5px;margin-top:10px;white-space:pre-wrap;word-break:break-word;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <p class="kicker">MUSE 视频 · 提示词库</p>
-    <h1>挑一个提示词，复制，发给 Muse 就生成</h1>
-    <p class="lede">这里收了 <strong>8000154 条</strong>视频提示词，全文都在，不用注册、不用翻网页。
-      除了原来的 Muse 提示词和四个开源提示词库，还有 7999240 条组合生成（编号 GN 开头）：风格 × 场景 × 人物 × 动作 × 镜头拼搭，风格面宽了很多。六批里专门加了 2395200 条人文主题（民俗节庆、非遗手工艺、传统仪式、地方文化、市井生活、民族风情）；这次新添的第六批在生成时就按人物比例、声音入画、服饰与朝代搭配这些规矩逐条校验过，抽查 1000 条问题率 1.4%，毛病比前几批更少。想找小众题材，直接搜风格词就行，比如「人文」「千禧」「苏联」「街景」「古风」。
-      在这一页里翻、搜、选<strong>不走聊天</strong>；选好后点「复制」，回到聊天里粘贴发给 Muse，就这一句话的事。</p>
+    <h1>视频提示词库 · <span class="total">20,000,154 条</span></h1>
+    <p class="lede">每条都是全文，不用注册、不用翻网页。搜关键词、点分类，或者用下面的「组合标签」叠着筛，挑中一条，复制下来发给 Muse 就能生成视频。题材很宽：想找小众的，直接搜「人文」「民俗」「非遗」「苏联」「古风」「文人」试试。</p>
     <div class="stats" id="stats"></div>
-    <p class="loadbar" id="loadbar" role="status"><span class="dot" aria-hidden="true"></span><span>正在加载提示词库…已加载 <b id="loadn">0</b> / <b id="loadtotal">8000154</b></span><button class="retrybtn" id="loadretry" type="button" hidden>加载不完整，点这里重试</button><span class="track"><span class="fill" id="loadfill"></span></span></p>
-    <p class="source">数据来源：原有 205 条来自 GitHub 开源项目
-      <a href="https://github.com/apimodels/muse-video-prompts" target="_blank" rel="noopener">apimodels/muse-video-prompts</a>，
-      是创作者发在 X 上的原帖；新增 709 条：其中 693 条来自 lanshu、Seedance、songguoxs、imagineVid 四个开源提示词库，
-      16 条为补齐空缺现写（千禧风街道 8 条、苏联风 8 条）；另有 7999240 条为 Muse 组合生成（编号 GN 开头，署名「Muse 组合生成」，没有外部原帖）：第一批 15240 条（GN00001–GN15240），第二批 200000 条（GN15241–GN215240，含人文主题 60000 条），第三批 1784000 条（GN215241–GN1999240，含人文主题 535200 条），第四批 2000000 条（GN1999241–GN3999240，含人文主题 600000 条），第五批 2000000 条（GN3999241–GN5999240，含人文主题 600000 条），第六批 2000000 条（GN5999241–GN7999240，含人文主题 600000 条）。每条都保留了作者署名与来源链接（现写与组合生成的除外），授权说明见页脚（页面数据更新于 2026-12-03）。</p>
-  </header>
+    <p class="loadbar" id="loadbar" role="status"><span class="dot" aria-hidden="true"></span><span id="loadtext">正在加载提示词库…已加载 <b id="loadn">0</b> / <b id="loadtotal">20000154</b></span><span id="pausetext" hidden>快速打开：已加载前 <b id="pausen">0</b> 条（共 20,000,154 条），可以先挑；点「加载全部」继续加载剩下的</span><button class="loadallbtn" id="loadall" type="button" hidden>加载全部（共 20,000,154 条）</button><button class="retrybtn" id="loadretry" type="button" hidden>加载不完整，点这里重试</button><span class="track"><span class="fill" id="loadfill"></span></span></p>
+    <p class="moderow" id="moderow">打开方式：<b id="modename">快速打开（先加载前 50 万条就能挑）</b><button class="modebtn" id="modetoggle" type="button">改成加载全部</button></p>
+  <div class="dlbar" id="dlbar">
+    <div class="dlmain">
+      <div class="dlt">⬇ 下载全部提示词</div>
+      <div class="dld">全部 20,000,154 条，不用等页面加载完，点下载就直接开始下。按批次存成 17 个 .txt 文件（每个都能直接打开），全部 约 12.7 GB，请确认手机/电脑有足够空间，最好用 WiFi。</div>
+    </div>
+    <button class="dlbtn" id="dlall" type="button">下载全部</button>
+    <button class="dlbtn secondary" id="dltoggle" type="button">只下某一批</button>
+  </div>
 
-  <section class="howto" aria-label="使用方法">
-    <h2>怎么用（30 秒）</h2>
-    <ol>
-      <li>在下面<strong>搜关键词</strong>（比如「人文」「雪山」「苏联」「千禧」「猫」；标题、正文、分类和风格标签都能搜到）或<strong>点分类</strong>，挑中一条。</li>
-      <li>点卡片上的<strong>「复制发给 Muse 的话」</strong>——它会自动带上「请用这个提示词帮我生成视频」。</li>
-      <li>回到聊天<strong>粘贴发送</strong>。标了「需参考图」的，记得把你的参考图一起发。</li>
-    </ol>
+  </header>
+  <section class="dlpanel" id="dlpanel" hidden aria-label="下载全部提示词">
+    <h2>下载全部提示词</h2>
+    <p class="dlnote">点「下载全部」会让你选一个文件夹，17 个 .txt 文件会依次存进去（每个文件是一批的全部提示词全文，每条前面带编号，直接能打开）。也可以只下其中一批。下载是边下边存，不用等挑选页加载完；但全部 约 12.7 GB，需要时间，请保持页面打开。需要支持边下边存的浏览器（Chrome、Edge）；Safari 或微信里打开的，请用 Chrome 再打开本页。</p>
+    <p><button class="dlbtn" id="dlall2" type="button">下载全部（选一个文件夹）</button></p>
+    <div id="dllist">
+      <div class="dlrow"><span class="nm">精选 914 条</span><span class="sz">914 条 · 约 914 KB</span><button type="button" data-group="core">下载</button></div>
+      <div class="dlrow"><span class="nm">第 1 批</span><span class="sz">15,240 条 · 约 10 MB</span><button type="button" data-group="gn">下载</button></div>
+      <div class="dlrow"><span class="nm">第 2 批</span><span class="sz">200,000 条 · 约 127 MB</span><button type="button" data-group="gn2">下载</button></div>
+      <div class="dlrow"><span class="nm">第 3 批</span><span class="sz">1,784,000 条 · 约 1.1 GB</span><button type="button" data-group="gn3">下载</button></div>
+      <div class="dlrow"><span class="nm">第 4 批</span><span class="sz">2,000,000 条 · 约 1.3 GB</span><button type="button" data-group="gn4">下载</button></div>
+      <div class="dlrow"><span class="nm">第 5 批</span><span class="sz">2,000,000 条 · 约 1.3 GB</span><button type="button" data-group="gn5">下载</button></div>
+      <div class="dlrow"><span class="nm">第 6 批</span><span class="sz">2,000,000 条 · 约 1.3 GB</span><button type="button" data-group="gn6">下载</button></div>
+      <div class="dlrow"><span class="nm">第 7 批</span><span class="sz">2,000,000 条 · 约 1.3 GB</span><button type="button" data-group="gn7">下载</button></div>
+      <div class="dlrow"><span class="nm">第 8 批</span><span class="sz">2,000,000 条 · 约 1.3 GB</span><button type="button" data-group="gn8">下载</button></div>
+      <div class="dlrow"><span class="nm">第 9 批前半</span><span class="sz">1,000,000 条 · 约 635 MB</span><button type="button" data-group="gn9a">下载</button></div>
+      <div class="dlrow"><span class="nm">第 9 批后半</span><span class="sz">1,000,000 条 · 约 635 MB</span><button type="button" data-group="gn9b">下载</button></div>
+      <div class="dlrow"><span class="nm">第 10 批前半</span><span class="sz">1,000,000 条 · 约 635 MB</span><button type="button" data-group="gn10a">下载</button></div>
+      <div class="dlrow"><span class="nm">第 10 批后半</span><span class="sz">1,000,000 条 · 约 635 MB</span><button type="button" data-group="gn10b">下载</button></div>
+      <div class="dlrow"><span class="nm">第 11 批前半</span><span class="sz">1,000,000 条 · 约 635 MB</span><button type="button" data-group="gn11a">下载</button></div>
+      <div class="dlrow"><span class="nm">第 11 批后半</span><span class="sz">1,000,000 条 · 约 635 MB</span><button type="button" data-group="gn11b">下载</button></div>
+      <div class="dlrow"><span class="nm">第 12 批前半</span><span class="sz">1,000,000 条 · 约 635 MB</span><button type="button" data-group="gn12a">下载</button></div>
+      <div class="dlrow"><span class="nm">第 12 批后半</span><span class="sz">1,000,000 条 · 约 635 MB</span><button type="button" data-group="gn12b">下载</button></div>
+    </div>
+    <p class="dlprogress" id="dlstatus" aria-live="polite"></p>
+    <button class="dlbtn secondary" id="dlcancel" type="button" hidden>取消下载</button>
   </section>
+
+
+  <section class="steps" aria-label="怎么用">
+    <div class="step">
+      <span class="step-n" aria-hidden="true">1</span>
+      <div>
+        <p class="step-t">选一条提示词</p>
+        <p class="step-d">在下面搜关键词、点分类，或用组合标签叠着筛，挑中顺眼的一条。</p>
+      </div>
+    </div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="step">
+      <span class="step-n" aria-hidden="true">2</span>
+      <div>
+        <p class="step-t">点「复制发给 Muse 的话」</p>
+        <p class="step-d">卡片上的橙色按钮，一点就把全文复制好，还自动带上一句开头。</p>
+      </div>
+    </div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="step">
+      <span class="step-n" aria-hidden="true">3</span>
+      <div>
+        <p class="step-t">粘贴发给 Muse 就生成</p>
+        <p class="step-d">回到聊天粘贴发送就行；标了「需参考图」的，把你的参考图一起发。</p>
+      </div>
+    </div>
+  </section>
+  <p class="tips">小提示：多个词想同时满足，在搜索框里用 <b>+</b> 连起来搜，比如「苏联+人文+骑士」，三个词都出现的才留下。在这一页里翻、搜、选都不走聊天，选好再粘贴发送。</p>
 
   <div class="toolbar" id="toolbar">
     <div class="toolbar-top">
       <label class="searchbox">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="q" type="search" placeholder="搜标题、正文、标签……试试「人文」" autocomplete="off" aria-label="搜索提示词" />
+        <input id="q" type="search" placeholder="搜标题、正文、标签…多个词用 + 连起来：苏联+人文+骑士" autocomplete="off" aria-label="搜索提示词" />
         <button class="clearbtn" id="clearq" type="button">清除</button>
       </label>
       <button class="toolbar-toggle" id="toolbarToggle" type="button" aria-expanded="true" aria-controls="toolbarBody">
@@ -230,6 +343,15 @@
           <option value="longtext">字数最多</option>
         </select>
       </div>
+      <div class="facetbox" aria-label="组合标签筛选">
+        <div class="facet-head">
+          <span class="facet-title">组合标签</span>
+          <span class="facet-note">点几个标签叠着筛，同时满足才留下；标签旁的数字 = 跟已选标签能凑齐的条数，数据还在加载时数字会继续变大</span>
+        </div>
+        <div class="selfacets" id="selFacets"></div>
+        <p class="facetcombo" id="facetCombo" aria-live="polite"></p>
+        <div class="facetgrid" id="facetGrid"></div>
+      </div>
       <div class="quick" id="quick">
         <span>热门试搜：</span>
       </div>
@@ -253,14 +375,20 @@
     </div>
   </main>
 
+  <section class="faq" aria-label="常见问题">
+    <h2>几个常被问到的</h2>
+    <p><b>这么多人一起用，会不会把页面挤卡？</b><br>
+      不会互相影响。这一页是纯静态的，没有服务器排队，搜索和筛选都在打开它的手机或电脑本地完成，每个人用的都是自己那一份。数据拆成小块逐块下载、失败自动重试，网慢就慢慢凑齐；打开的人再多，也只是各下各的。</p>
+    <p><b>提示词够详细吗？只能给 Muse 用吗？</b><br>
+      每条都是全文：人物、服装、场景、分秒剧情、镜头、声音、不要出现什么，都写在里面，是纯文本，不绑定 Muse，复制到别的视频生成工具里一样能用。「只复制提示词」就是原样全文；「复制发给 Muse 的话」只是多加一句开头，方便回聊天直接粘贴。</p>
+    <p><b>组合标签能玩出多少花样？</b><br>
+      63 个标签随便叠，两两、三三组合有上万种。凑得齐的，标签旁边有数字；凑不齐的显示 0。像「苏联风 + 骑士」这种看着矛盾的搭配，库里还真有，点上「苏联风」再看「骑士」旁边的数字，就是现成的条数。</p>
+  </section>
+
   <footer>
-    <p>收藏（★）只在你这次打开页面期间有效，关掉就清空——想长期留住哪条，复制下来发给 Muse 存着就行。</p>
+    <p>收藏（★）只在你这次打开页面期间有效，关掉就清空，想长期留住哪条，复制下来存好就行。</p>
     <p>每条提示词的版权归原作者所有，卡片上都标了作者和来源链接；这里只是帮你挑和复制。</p>
-    <p>来源与授权：apimodels/muse-video-prompts（CC BY 4.0）；lanshu 提示词库（MIT）；Seedance 提示词集（CC BY 4.0）；
-      songguoxs/awesome-video-prompts（原库未附授权文件，已保留每条的原作者署名与来源链接）；imagineVid（CC BY 4.0）。
-      GF 开头的 16 条是为补齐千禧风街道与苏联风空缺现写的，没有外部原帖。
-      GN 开头的 7999240 条由 Muse 按风格、场景、人物、动作、镜头、光影组合生成，均为 10 秒、写实、一镜到底；
-      其中第二批 GN15241–GN215240 共 200000 条，含人文主题 60000 条；第三批 GN215241–GN1999240 共 1784000 条，含人文主题 535200 条；第四批 GN1999241–GN3999240 共 2000000 条，含人文主题 600000 条（民俗节庆、非遗手工艺、传统仪式、地方文化、市井生活、民族风情），生成时已按人物比例、声音入画、服饰搭配等规则逐条校验，抽查 1000 条问题率 4.3%；第五批 GN3999241–GN5999240 共 2000000 条，含人文主题 600000 条（非遗手工艺 180000 条、民俗节庆 150000 条、传统仪式 100000 条、地方文化 70000 条、民族风情 50000 条、市井生活 50000 条），生成时已按同一套规则逐条校验，抽查 1000 条问题率 2.8%；第六批 GN5999241–GN7999240 共 2000000 条，含人文主题 600000 条（非遗手工艺 180000 条、民俗节庆 150000 条、传统仪式 100000 条、地方文化 70000 条、民族风情 50000 条、市井生活 50000 条），生成时已按同一套规则逐条校验，抽查 1000 条问题率 1.4%。</p>
+    <p>来源与授权：<a href="https://github.com/apimodels/muse-video-prompts" target="_blank" rel="noopener">apimodels/muse-video-prompts</a>（CC BY 4.0）；lanshu 提示词库（MIT）；Seedance 提示词集（CC BY 4.0）；songguoxs/awesome-video-prompts（原库未附授权文件，已保留每条的原作者署名与来源链接）；imagineVid（CC BY 4.0）。GF 开头的 16 条为补齐千禧风街道与苏联风空缺现写，没有外部原帖。GN 开头的 19,999,240 条由 Muse 按风格、场景、人物、动作、镜头、光影组合生成，均为 10 秒、写实、一镜到底，生成时已按人物比例、声音入画、服饰与朝代搭配等规则逐条校验。页面数据更新于 2026-12-06。版本 v22 · 共 20,000,154 条。</p>
   </footer>
 </div>
 
@@ -284,14 +412,14 @@
 
 <script>
 var PROMPTS = [];
-window.__ALL_TOTAL = 8000154;
+window.__ALL_TOTAL = 20000154;
 </script>
 
 <script>
 function startApp(){
   "use strict";
   var PAGE = 30;
-  var state = { q:"", cat:"", aspect:"", ref:"", sort:"orig", favOnly:false, shown:PAGE };
+  var state = { q:"", cat:"", aspect:"", ref:"", sort:"orig", favOnly:false, shown:PAGE, facets:[] };
   var favs = {};         // 本次打开期间的收藏（内存，不保存）
   var current = null;    // 弹层里打开的那条
 
@@ -353,6 +481,236 @@ function startApp(){
     quickEl.appendChild(b);
   });
 
+  /* ---------- 组合标签：多选 AND 筛选 + 共现计数 ----------
+     每条提示词算一个 63 位掩码（两个 Uint32），后台分片算完存好；
+     点选标签后，未选标签旁的数字 = 已加载数据里「已选标签 + 这个标签」能凑齐的条数。 */
+  var FACETS = [
+    ["苏联风","风格",["soviet"],[]],["冷战","风格",["cold-war"],[]],["古风","风格",["ancient-chinese"],[]],
+    ["中世纪","风格",["medieval"],[]],["文艺复兴","风格",["renaissance"],[]],["千禧风","风格",["y2k"],[]],
+    ["赛博朋克","风格",["cyberpunk"],[]],["蒸汽朋克","风格",["steampunk"],[]],["科幻","风格",["sci-fi","space","tech"],[]],
+    ["废土","风格",["post-apocalyptic"],[]],["西部牛仔","风格",["western"],[]],["维京","风格",["viking"],[]],
+    ["古埃及","风格",["egyptian"],[]],["古希腊","风格",["greek"],[]],["港风","风格",["hongkong"],[]],
+    ["复古","风格",["retro"],[]],["现代","风格",["modern","chinese-modern"],[]],["装饰艺术","风格",["art-deco"],[]],
+    ["爵士时代","风格",["jazz"],[]],["迪斯科","风格",["disco"],[]],["嬉皮","风格",["hippie"],[]],
+    ["地中海","风格",["mediterranean"],[]],["北欧","风格",["scandinavian"],[]],["极地","风格",["polar"],[]],
+    ["人文","人文",["renwen","culture"],[]],["民俗","人文",["minsu"],[]],["非遗","人文",["feiyi"],[]],
+    ["手工艺","人文",["craft","shougongyi"],[]],["节庆","人文",["festival","jieqing"],[]],
+    ["传统仪式","人文",["ritual","chuantong"],[]],["市井生活","人文",["shijing"],[]],["民族风情","人文",["minzu"],[]],
+    ["地方文化","人文",["difang"],[]],["丝绸之路","人文",["silk-road","xiyu"],[]],["乡村","人文",["rural"],[]],
+    ["街景","场景",["street","city"],[]],["雪","场景",["snow","winter"],[]],["海边","场景",["ocean","island"],[]],
+    ["草原","场景",["grassland","nomad"],[]],["沙漠","场景",["desert"],[]],["江南","场景",["jiangnan"],[]],
+    ["东北","场景",["northeast"],[]],["西北","场景",["northwest"],[]],["西南","场景",["southwest"],[]],
+    ["高原","场景",["plateau"],[]],["边疆","场景",["border"],[]],["徽州","场景",["huizhou"],[]],
+    ["客家","场景",["hakka"],[]],["闽南","场景",["minnan"],[]],["陕北","场景",["shanbei"],[]],
+    ["美食","场景",["food"],[]],["舞蹈","场景",["dance"],[]],["音乐","场景",["music"],[]],
+    ["运动","场景",["sports"],[]],["动物","场景",["animal"],[]],["校园","场景",["school"],[]],
+    ["自然","场景",["nature"],[]],["霓虹","场景",["neon"],[]],
+    ["骑士","人物",[],["骑士"]],["匠人","人物",[],["匠"]],["老人","人物",[],["老人"]],
+    ["少女","人物",[],["少女"]],["儿童","人物",[],["儿童","孩子"]]
+  ];
+  var NF = FACETS.length;
+  var TAG2FACET = {}, KW_FACETS = [];
+  FACETS.forEach(function(f, i){
+    f[2].forEach(function(code){ (TAG2FACET[code] = TAG2FACET[code] || []).push(i); });
+    if(f[3].length) KW_FACETS.push(i);
+  });
+  function facetBit(i){ return i < 32 ? (1 << i) : (1 << (i - 32)); }
+  function facetMaskOf(p){
+    var lo = 0, hi = 0, j, k, fl;
+    var tags = p.tags || [];
+    for(j = 0; j < tags.length; j++){
+      fl = TAG2FACET[tags[j]];
+      if(fl) for(k = 0; k < fl.length; k++){ if(fl[k] < 32) lo |= facetBit(fl[k]); else hi |= facetBit(fl[k]); }
+    }
+    if(KW_FACETS.length){
+      var s = (p.tz || "") + " " + (p.catz || "");
+      for(j = 0; j < KW_FACETS.length; j++){
+        var fi = KW_FACETS[j], kws = FACETS[fi][3], hit = false;
+        for(k = 0; k < kws.length; k++){ if(s.indexOf(kws[k]) !== -1){ hit = true; break; } }
+        if(hit){ if(fi < 32) lo |= facetBit(fi); else hi |= facetBit(fi); }
+      }
+    }
+    return [lo, hi];
+  }
+  var maskLo = new Uint32Array(1 << 20), maskHi = new Uint32Array(1 << 20);
+  var facetIndexed = 0, facetGlobal = [];
+  for(var gi = 0; gi < NF; gi++) facetGlobal.push(0);
+  function ensureMaskCap(n){
+    if(n <= maskLo.length) return;
+    var cap = maskLo.length;
+    while(cap < n) cap *= 2;
+    var nl = new Uint32Array(cap), nh = new Uint32Array(cap);
+    nl.set(maskLo); nh.set(maskHi); maskLo = nl; maskHi = nh;
+  }
+  function addMaskToCounts(counts, lo, hi){
+    var x = lo, y = hi, b;
+    while(x){ b = x & -x; counts[31 - Math.clz32(b)]++; x ^= b; }
+    while(y){ b = y & -y; counts[32 + (31 - Math.clz32(b))]++; y ^= b; }
+  }
+  var facetTimer = null;
+  function indexFacets(){
+    facetTimer = null;
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var end = Math.min(PROMPTS.length, facetIndexed + 60000);
+    ensureMaskCap(end);
+    while(facetIndexed < end){
+      var m = facetMaskOf(PROMPTS[facetIndexed]);
+      maskLo[facetIndexed] = m[0]; maskHi[facetIndexed] = m[1];
+      addMaskToCounts(facetGlobal, m[0], m[1]);
+      facetIndexed++;
+      if((facetIndexed & 8191) === 0){
+        var now = (window.performance && performance.now) ? performance.now() : Date.now();
+        if(now - t0 > 24) break;
+      }
+    }
+    if(facetIndexed < PROMPTS.length) facetTimer = setTimeout(indexFacets, 30);
+    scheduleFacetUI();
+  }
+  function kickFacetIndex(){
+    if(!facetTimer && facetIndexed < PROMPTS.length) facetTimer = setTimeout(indexFacets, 30);
+  }
+  function selectedMask(){
+    var lo = 0, hi = 0;
+    state.facets.forEach(function(fi){ if(fi < 32) lo |= facetBit(fi); else hi |= facetBit(fi); });
+    return [lo, hi];
+  }
+  function computeCoCounts(){
+    var counts = [], i;
+    for(i = 0; i < NF; i++) counts.push(0);
+    if(!state.facets.length){
+      for(i = 0; i < NF; i++) counts[i] = facetGlobal[i];
+      return counts;
+    }
+    var sm = selectedMask();
+    for(i = 0; i < facetIndexed; i++){
+      if((maskLo[i] & sm[0]) === sm[0] && (maskHi[i] & sm[1]) === sm[1])
+        addMaskToCounts(counts, maskLo[i], maskHi[i]);
+    }
+    var tail = Math.min(PROMPTS.length, facetIndexed + 60000);
+    for(i = facetIndexed; i < tail; i++){
+      var m = facetMaskOf(PROMPTS[i]);
+      if((m[0] & sm[0]) === sm[0] && (m[1] & sm[1]) === sm[1])
+        addMaskToCounts(counts, m[0], m[1]);
+    }
+    return counts;
+  }
+  var selFacetsEl = $("selFacets"), facetGridEl = $("facetGrid"), facetComboEl = $("facetCombo");
+  /* 筛选面板滚动保护：加载中后台刷新标签数字时，绝不能把面板的滚动位置弹回顶部。
+     facetChips 按标签序号登记已渲染的标签按钮，后台刷新只原地改数字、不重建 DOM；
+     facetTouching / facetBoxActiveUntil 记录用户正在面板里滑动的时间窗，
+     这段时间里既不刷新面板、页面滚动也不自动收起筛选。 */
+  var facetBoxEl = document.querySelector(".facetbox");
+  var facetTouching = false, facetBoxActiveUntil = 0;
+  var facetChips = [], facetChipsKey = null;
+  if(facetBoxEl){
+    facetBoxEl.addEventListener("touchstart", function(){ facetTouching = true; facetBoxActiveUntil = Date.now() + 2500; }, {passive:true});
+    facetBoxEl.addEventListener("touchmove", function(){ facetBoxActiveUntil = Date.now() + 2500; }, {passive:true});
+    facetBoxEl.addEventListener("touchend", function(){
+      facetTouching = false; facetBoxActiveUntil = Date.now() + 1800;
+      setTimeout(function(){ refreshFacets(); }, 400);
+    }, {passive:true});
+    facetBoxEl.addEventListener("touchcancel", function(){ facetTouching = false; }, {passive:true});
+    facetBoxEl.addEventListener("scroll", function(){ facetBoxActiveUntil = Date.now() + 1800; }, {passive:true});
+    facetBoxEl.addEventListener("wheel", function(){ facetBoxActiveUntil = Date.now() + 1800; }, {passive:true});
+  }
+  function toggleFacet(fi){
+    var k = state.facets.indexOf(fi);
+    if(k === -1) state.facets.push(fi); else state.facets.splice(k, 1);
+    state.shown = PAGE; renderFacets(); render();
+    setToolbarCollapsed(true);
+    document.querySelector(".resultline").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function renderFacets(){
+    var counts = computeCoCounts();
+    var keepScroll = facetBoxEl ? facetBoxEl.scrollTop : 0;
+    selFacetsEl.innerHTML = "";
+    state.facets.forEach(function(fi){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "fchip on";
+      b.textContent = FACETS[fi][0] + " ✕";
+      b.setAttribute("aria-label", "去掉标签 " + FACETS[fi][0]);
+      b.addEventListener("click", function(){ toggleFacet(fi); });
+      selFacetsEl.appendChild(b);
+    });
+    if(state.facets.length){
+      var clr = document.createElement("button");
+      clr.type = "button"; clr.className = "facetclear"; clr.textContent = "清除全部";
+      clr.addEventListener("click", function(){
+        state.facets = []; state.shown = PAGE; renderFacets(); render();
+      });
+      selFacetsEl.appendChild(clr);
+    }
+    facetComboEl.innerHTML = state.facets.length ?
+      "已选 <b>" + state.facets.map(function(fi){ return esc(FACETS[fi][0]); }).join(" ＋ ") +
+      "</b>：正在看同时带这些标签的提示词，结果数见下方。" : "";
+    facetGridEl.innerHTML = "";
+    facetChips = []; facetChipsKey = state.facets.join(",");
+    ["风格","人文","场景","人物"].forEach(function(g){
+      var idxs = [];
+      FACETS.forEach(function(f, i){ if(f[1] === g && state.facets.indexOf(i) === -1) idxs.push(i); });
+      idxs.sort(function(a, b){ return counts[b] - counts[a]; });
+      if(!idxs.length) return;
+      var gl = document.createElement("span");
+      gl.className = "fgroup"; gl.textContent = g;
+      facetGridEl.appendChild(gl);
+      idxs.forEach(function(i){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "fchip" + (counts[i] === 0 ? " zero" : "");
+        b.innerHTML = esc(FACETS[i][0]) + '<span class="n">' + counts[i] + "</span>";
+        b.setAttribute("aria-label", "加上标签 " + FACETS[i][0] + "，能凑齐 " + counts[i] + " 条");
+        b.addEventListener("click", function(){ toggleFacet(i); });
+        facetGridEl.appendChild(b);
+        facetChips[i] = b;
+      });
+    });
+    if(facetBoxEl) facetBoxEl.scrollTop = keepScroll;
+  }
+  /* 后台刷新（数据加载中数字变大）只原地更新每个标签的数字，不重建 DOM、不重排，
+     面板的滚动位置因此纹丝不动；已选标签集合变了才退回整表重建。 */
+  function updateFacetCounts(){
+    if(facetChipsKey !== state.facets.join(",")) return false;
+    var counts = computeCoCounts();
+    for(var i = 0; i < NF; i++){
+      if(state.facets.indexOf(i) !== -1) continue;
+      var b = facetChips[i];
+      if(!b) return false;
+      var n = b.querySelector(".n");
+      if(n) n.textContent = counts[i];
+      if(counts[i] === 0) b.classList.add("zero"); else b.classList.remove("zero");
+      b.setAttribute("aria-label", "加上标签 " + FACETS[i][0] + "，能凑齐 " + counts[i] + " 条");
+    }
+    return true;
+  }
+  function refreshFacets(){
+    if(facetTouching) return;
+    if(!updateFacetCounts()) renderFacets();
+  }
+  var facetUILast = 0, facetUITimer = null;
+  function scheduleFacetUI(){
+    var gap = state.facets.length ? 8000 : 2500;
+    var now = Date.now();
+    if(now - facetUILast > gap){ facetUILast = now; refreshFacets(); return; }
+    if(!facetUITimer){
+      facetUITimer = setTimeout(function(){
+        facetUITimer = null; facetUILast = Date.now(); refreshFacets();
+      }, gap);
+    }
+  }
+  /* 热门试搜里加一个猎奇组合示范：一键选上「苏联风 + 骑士」两个标签 */
+  (function(){
+    var si = -1, ki = -1;
+    FACETS.forEach(function(f, i){ if(f[0] === "苏联风") si = i; if(f[0] === "骑士") ki = i; });
+    if(si < 0 || ki < 0) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "qbtn"; b.textContent = "猎奇组合：苏联风 + 骑士";
+    b.addEventListener("click", function(){
+      state.facets = [si, ki]; state.shown = PAGE; renderFacets(); render();
+      setToolbarCollapsed(true);
+      document.querySelector(".resultline").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+    quickEl.appendChild(b);
+  })();
+
   /* ---------- 工具函数 ---------- */
   function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function sendText(p){
@@ -395,9 +753,34 @@ function startApp(){
   /* ---------- 筛选 ---------- */
   function filtered(){
     var q=state.q.trim().toLowerCase();
-    var list=PROMPTS.filter(function(p){
+    var terms = q ? q.split(/[\s+＋、，,;；]+/).filter(function(t){ return t.length>0; }) : [];
+    // 把连续中文字符切成两字一组（不加空格的中文短语也能按词匹配），非中文字符段保持原样
+    terms = (function(ts){
+      var out=[];
+      ts.forEach(function(t){
+        var i=0;
+        while(i<t.length){
+          var isCjk=/[\u3400-\u4dbf\u4e00-\u9fff]/.test(t[i]);
+          var j=i;
+          while(j<t.length && /[\u3400-\u4dbf\u4e00-\u9fff]/.test(t[j])===isCjk){ j++; }
+          var seg=t.slice(i,j);
+          if(isCjk){ for(var k=0;k<seg.length;k+=2){ out.push(seg.slice(k,k+2)); } }
+          else { out.push(seg); }
+          i=j;
+        }
+      });
+      return out;
+    })(terms);
+    var sm = state.facets.length ? selectedMask() : null;
+    var list=PROMPTS.filter(function(p, idx){
       if(state.favOnly && !favs[p.id]) return false;
       if(state.cat && p.catz!==state.cat) return false;
+      if(sm){
+        var mlo, mhi;
+        if(idx < facetIndexed){ mlo = maskLo[idx]; mhi = maskHi[idx]; }
+        else { var mm = facetMaskOf(p); mlo = mm[0]; mhi = mm[1]; }
+        if((mlo & sm[0]) !== sm[0] || (mhi & sm[1]) !== sm[1]) return false;
+      }
       if(state.aspect){
         if(state.aspect==="other"){ if(!p.asp || p.asp==="9:16" || p.asp==="16:9") return false; }
         else if(state.aspect==="none"){ if(p.asp) return false; }
@@ -405,9 +788,9 @@ function startApp(){
       }
       if(state.ref==="yes" && !p.ref) return false;
       if(state.ref==="no" && p.ref) return false;
-      if(q){
+      if(terms.length){
         var hay=((p.tz||"")+" "+(p.te||"")+" "+(p.catz||"")+" "+(p.cat||"")+" "+(p.au||"")+" "+(p.text||"")+" "+((p.tags||[]).join(" "))).toLowerCase();
-        if(hay.indexOf(q)===-1) return false;
+        for(var ti=0; ti<terms.length; ti++){ if(hay.indexOf(terms[ti])===-1) return false; }
       }
       return true;
     });
@@ -423,6 +806,7 @@ function startApp(){
     var show=list.slice(0, state.shown);
     $("countline").innerHTML = "找到 <b>"+list.length+"</b> 条" +
       (state.q ? " · 关键词「"+esc(state.q)+"」" : "") +
+      (state.facets.length ? " · 标签「"+state.facets.map(function(fi){ return esc(FACETS[fi][0]); }).join("+")+"」同时满足" : "") +
       (state.cat ? " · 分类「"+esc(state.cat)+"」" : "") +
       (state.favOnly ? " · 只看收藏" : "");
     var fn=Object.keys(favs).length;
@@ -431,6 +815,11 @@ function startApp(){
     grid.innerHTML="";
     show.forEach(function(p){ grid.appendChild(card(p)); });
     emptyEl.hidden = list.length>0;
+    if(list.length===0){
+      emptyEl.innerHTML = state.facets.length ?
+        "<b>这个标签组合暂时没凑齐</b>去掉一个标签再试，或者看其他标签旁边的数字——数字是几，就有多少条能同时满足。" :
+        "<b>没找到匹配的提示词</b>换个关键词试试，比如搜「雪」「海边」「猫」「跳舞」，或者点上面的「全部」清掉分类。";
+    }
     moreWrap.hidden = list.length<=state.shown;
     if(list.length>state.shown) $("more").textContent="再看更多（还剩 "+(list.length-state.shown)+" 条）";
   }
@@ -491,6 +880,7 @@ function startApp(){
     var hint=$("collapsedHint"); if(!hint) return;
     var parts=[];
     if(state.q) parts.push('关键词「'+state.q+'」');
+    if(state.facets.length) parts.push('标签「'+state.facets.map(function(fi){ return FACETS[fi][0]; }).join('+')+'」');
     if(state.cat) parts.push('分类「'+state.cat+'」');
     if(state.favOnly) parts.push('只看收藏');
     if(state.aspect) parts.push('画幅已筛选');
@@ -515,6 +905,8 @@ function startApp(){
     var y=window.scrollY||0;
     var goingDown = y>lastScrollY+4;
     if(y<220) toolbarPinnedOpen=false;
+    /* 用户正在筛选面板里滑动/滚动时，页面滚动不许把筛选自动收起 */
+    if(Date.now()<facetBoxActiveUntil){ lastScrollY=y; return; }
     if(goingDown && !toolbarCollapsed && !toolbarPinnedOpen && y>420){
       setToolbarCollapsed(true);
     }
@@ -539,12 +931,14 @@ function startApp(){
 
   renderCats();
   render();
+  renderFacets();
+  kickFacetIndex();
 
   /* ---------- 渐进加载：数据分块到达后刷新，GN 库在后台分批展开，边加载边可用 ---------- */
   var loadbar=$("loadbar"), loadn=$("loadn"), loadfill=$("loadfill"), loadtotalEl=$("loadtotal");
   var ALL_TOTAL = window.__ALL_TOTAL || PROMPTS.length;
   function filtersActive(){
-    return !!(state.q || state.cat || state.favOnly || state.aspect || state.ref || state.sort!=="orig");
+    return !!(state.q || state.cat || state.favOnly || state.aspect || state.ref || state.sort!=="orig" || state.facets.length);
   }
   function paintLoadProgress(){
     if(loadn) loadn.textContent = PROMPTS.length;
@@ -552,10 +946,12 @@ function startApp(){
   }
   function finishLoad(){
     if(loadbar) loadbar.style.display="none";
-    refreshStats(); renderCats(); render();
+    if(window.__pickerGate) window.__pickerGate.markFinished();
+    refreshStats(); renderCats(); refreshFacets(); render();
   }
   window.__dataGrew = function(){
     refreshStats(); renderCats(); paintLoadProgress();
+    kickFacetIndex(); scheduleFacetUI();
     if(filtersActive()) render();
     else $("countline").innerHTML = "找到 <b>"+PROMPTS.length+"</b> 条";
   };
@@ -564,10 +960,24 @@ function startApp(){
   var gn4Done = false, gn4Timer = null;
   var gn5Done = false, gn5Timer = null;
   var gn6Done = false, gn6Timer = null;
+  var gn7Done = false, gn7Timer = null;
+  var gn8Done = false, gn8Timer = null;
+  var gn9Done = false, gn9Timer = null;
+  var gn9bDone = false, gn9bTimer = null;
+  var gn10aDone = false, gn10aTimer = null;
+  var gn10bDone = false, gn10bTimer = null;
+  var gn11aDone = false, gn11aTimer = null;
+  var gn11bDone = false, gn11bTimer = null;
+  var gn12aDone = false, gn12aTimer = null;
+  var gn12bDone = false, gn12bTimer = null;
   function maybeFinish(){
-    if(gnDone && gn2Done && gn3Done && gn4Done && gn5Done && gn6Done) finishLoad();
+    if(gnDone && gn2Done && gn3Done && gn4Done && gn5Done && gn6Done && gn7Done && gn8Done && gn9Done && gn9bDone && gn10aDone && gn10bDone && gn11aDone && gn11bDone && gn12aDone && gn12bDone) finishLoad();
   }
   function loadStep(){
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step", function(){ setTimeout(loadStep, 30); });
+      return;
+    }
     GN_LOADER.expandBatch(500);
     window.__dataGrew();
     if(GN_LOADER.done()){ gnDone = true; startGn2Loop(); maybeFinish(); }
@@ -582,6 +992,10 @@ function startApp(){
   function loadStep2(){
     gn2Timer = null;
     if(!gnDone){ gn2Timer = setTimeout(loadStep2, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step2", function(){ if(!gn2Timer) gn2Timer = setTimeout(loadStep2, 40); });
+      return;
+    }
     var before = PROMPTS.length;
     GN2_LOADER.expandBatch(2000);
     if(PROMPTS.length !== before) window.__dataGrew();
@@ -598,6 +1012,10 @@ function startApp(){
   function loadStep3(){
     gn3Timer = null;
     if(!gn2Done){ gn3Timer = setTimeout(loadStep3, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step3", function(){ if(!gn3Timer) gn3Timer = setTimeout(loadStep3, 40); });
+      return;
+    }
     var before = PROMPTS.length;
     GN3_LOADER.expandBatch(2000);
     if(PROMPTS.length !== before){
@@ -636,6 +1054,10 @@ function startApp(){
   function loadStep4(){
     gn4Timer = null;
     if(!gn3Done){ gn4Timer = setTimeout(loadStep4, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step4", function(){ if(!gn4Timer) gn4Timer = setTimeout(loadStep4, 40); });
+      return;
+    }
     var before = PROMPTS.length;
     GN4_LOADER.expandBatch(2000);
     if(PROMPTS.length !== before){
@@ -662,6 +1084,10 @@ function startApp(){
   function loadStep5(){
     gn5Timer = null;
     if(!gn4Done){ gn5Timer = setTimeout(loadStep5, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step5", function(){ if(!gn5Timer) gn5Timer = setTimeout(loadStep5, 40); });
+      return;
+    }
     var before = PROMPTS.length;
     GN5_LOADER.expandBatch(2000);
     if(PROMPTS.length !== before){
@@ -688,6 +1114,10 @@ function startApp(){
   function loadStep6(){
     gn6Timer = null;
     if(!gn5Done){ gn6Timer = setTimeout(loadStep6, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step6", function(){ if(!gn6Timer) gn6Timer = setTimeout(loadStep6, 40); });
+      return;
+    }
     var before = PROMPTS.length;
     GN6_LOADER.expandBatch(2000);
     if(PROMPTS.length !== before){
@@ -695,7 +1125,7 @@ function startApp(){
       if(gn6Batches % 25 === 0) window.__dataGrew();
       else paintLoadProgress();
     }
-    if(GN6_LOADER.done()){ gn6Done = true; window.__dataGrew(); maybeFinish(); }
+    if(GN6_LOADER.done()){ gn6Done = true; startGn7Loop(); window.__dataGrew(); maybeFinish(); }
     else gn6Timer = setTimeout(loadStep6, 40);
   }
   window.__gn6Ready = function(){ startGn6Loop(); };
@@ -703,6 +1133,306 @@ function startApp(){
   window.__gn6Done = function(){
     if(typeof GN6_LOADER!=="undefined" && GN6_LOADER) GN6_LOADER.setComplete();
     startGn6Loop();
+  };
+  /* 第七批（GN7）展开：等第六批展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn7Batches = 0;
+  function startGn7Loop(){
+    if(gn7Timer) return;
+    if(typeof GN7_LOADER==="undefined" || !GN7_LOADER) return;
+    gn7Timer = setTimeout(loadStep7, 40);
+  }
+  function loadStep7(){
+    gn7Timer = null;
+    if(!gn6Done){ gn7Timer = setTimeout(loadStep7, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step7", function(){ if(!gn7Timer) gn7Timer = setTimeout(loadStep7, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN7_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn7Batches++;
+      if(gn7Batches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN7_LOADER.done()){ gn7Done = true; startGn8Loop(); window.__dataGrew(); maybeFinish(); }
+    else gn7Timer = setTimeout(loadStep7, 40);
+  }
+  window.__gn7Ready = function(){ startGn7Loop(); };
+  window.__gn7Chunk = function(){ startGn7Loop(); };
+  window.__gn7Done = function(){
+    if(typeof GN7_LOADER!=="undefined" && GN7_LOADER) GN7_LOADER.setComplete();
+    startGn7Loop();
+  };
+  /* 第八批（GN8）展开：等第七批展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn8Batches = 0;
+  function startGn8Loop(){
+    if(gn8Timer) return;
+    if(typeof GN8_LOADER==="undefined" || !GN8_LOADER) return;
+    gn8Timer = setTimeout(loadStep8, 40);
+  }
+  function loadStep8(){
+    gn8Timer = null;
+    if(!gn7Done){ gn8Timer = setTimeout(loadStep8, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step8", function(){ if(!gn8Timer) gn8Timer = setTimeout(loadStep8, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN8_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn8Batches++;
+      if(gn8Batches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN8_LOADER.done()){ gn8Done = true; startGn9Loop(); window.__dataGrew(); maybeFinish(); }
+    else gn8Timer = setTimeout(loadStep8, 40);
+  }
+  window.__gn8Ready = function(){ startGn8Loop(); };
+  window.__gn8Chunk = function(){ startGn8Loop(); };
+  window.__gn8Done = function(){
+    if(typeof GN8_LOADER!=="undefined" && GN8_LOADER) GN8_LOADER.setComplete();
+    startGn8Loop();
+  };
+  /* 第九批（GN9）展开：等第八批展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn9Batches = 0;
+  function startGn9Loop(){
+    if(gn9Timer) return;
+    if(typeof GN9_LOADER==="undefined" || !GN9_LOADER) return;
+    gn9Timer = setTimeout(loadStep9, 40);
+  }
+  function loadStep9(){
+    gn9Timer = null;
+    if(!gn8Done){ gn9Timer = setTimeout(loadStep9, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step9", function(){ if(!gn9Timer) gn9Timer = setTimeout(loadStep9, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN9_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn9Batches++;
+      if(gn9Batches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN9_LOADER.done()){ gn9Done = true; startGn9bLoop(); window.__dataGrew(); maybeFinish(); }
+    else gn9Timer = setTimeout(loadStep9, 40);
+  }
+  window.__gn9Ready = function(){ startGn9Loop(); };
+  window.__gn9Chunk = function(){ startGn9Loop(); };
+  window.__gn9Done = function(){
+    if(typeof GN9_LOADER!=="undefined" && GN9_LOADER) GN9_LOADER.setComplete();
+    startGn9Loop();
+  };
+  /* 第九批后半（GN9B）展开：等第九批前半展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn9bBatches = 0;
+  function startGn9bLoop(){
+    if(gn9bTimer) return;
+    if(typeof GN9B_LOADER==="undefined" || !GN9B_LOADER) return;
+    gn9bTimer = setTimeout(loadStep9b, 40);
+  }
+  function loadStep9b(){
+    gn9bTimer = null;
+    if(!gn9Done){ gn9bTimer = setTimeout(loadStep9b, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step9b", function(){ if(!gn9bTimer) gn9bTimer = setTimeout(loadStep9b, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN9B_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn9bBatches++;
+      if(gn9bBatches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN9B_LOADER.done()){ gn9bDone = true; startGn10aLoop(); window.__dataGrew(); maybeFinish(); }
+    else gn9bTimer = setTimeout(loadStep9b, 40);
+  }
+  window.__gn9bReady = function(){ startGn9bLoop(); };
+  window.__gn9bChunk = function(){ startGn9bLoop(); };
+  window.__gn9bDone = function(){
+    if(typeof GN9B_LOADER!=="undefined" && GN9B_LOADER) GN9B_LOADER.setComplete();
+    startGn9bLoop();
+  };
+  /* 第十批前半（GN10A）展开：等第九批后半展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn10aBatches = 0;
+  function startGn10aLoop(){
+    if(gn10aTimer) return;
+    if(typeof GN10A_LOADER==="undefined" || !GN10A_LOADER) return;
+    gn10aTimer = setTimeout(loadStep10a, 40);
+  }
+  function loadStep10a(){
+    gn10aTimer = null;
+    if(!gn9bDone){ gn10aTimer = setTimeout(loadStep10a, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step10a", function(){ if(!gn10aTimer) gn10aTimer = setTimeout(loadStep10a, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN10A_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn10aBatches++;
+      if(gn10aBatches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN10A_LOADER.done()){ gn10aDone = true; startGn10bLoop(); window.__dataGrew(); maybeFinish(); }
+    else gn10aTimer = setTimeout(loadStep10a, 40);
+  }
+  window.__gn10aReady = function(){ startGn10aLoop(); };
+  window.__gn10aChunk = function(){ startGn10aLoop(); };
+  window.__gn10aDone = function(){
+    if(typeof GN10A_LOADER!=="undefined" && GN10A_LOADER) GN10A_LOADER.setComplete();
+    startGn10aLoop();
+  };
+  /* 第十批后半（GN10B）展开：等第十批前半展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn10bBatches = 0;
+  function startGn10bLoop(){
+    if(gn10bTimer) return;
+    if(typeof GN10B_LOADER==="undefined" || !GN10B_LOADER) return;
+    gn10bTimer = setTimeout(loadStep10b, 40);
+  }
+  function loadStep10b(){
+    gn10bTimer = null;
+    if(!gn10aDone){ gn10bTimer = setTimeout(loadStep10b, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step10b", function(){ if(!gn10bTimer) gn10bTimer = setTimeout(loadStep10b, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN10B_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn10bBatches++;
+      if(gn10bBatches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN10B_LOADER.done()){ gn10bDone = true; startGn11aLoop(); window.__dataGrew(); maybeFinish(); }
+    else gn10bTimer = setTimeout(loadStep10b, 40);
+  }
+  window.__gn10bReady = function(){ startGn10bLoop(); };
+  window.__gn10bChunk = function(){ startGn10bLoop(); };
+  window.__gn10bDone = function(){
+    if(typeof GN10B_LOADER!=="undefined" && GN10B_LOADER) GN10B_LOADER.setComplete();
+    startGn10bLoop();
+  };
+  /* 第十一批前半（GN11A）展开：等第十批后半展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn11aBatches = 0;
+  function startGn11aLoop(){
+    if(gn11aTimer) return;
+    if(typeof GN11A_LOADER==="undefined" || !GN11A_LOADER) return;
+    gn11aTimer = setTimeout(loadStep11a, 40);
+  }
+  function loadStep11a(){
+    gn11aTimer = null;
+    if(!gn10bDone){ gn11aTimer = setTimeout(loadStep11a, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step11a", function(){ if(!gn11aTimer) gn11aTimer = setTimeout(loadStep11a, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN11A_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn11aBatches++;
+      if(gn11aBatches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN11A_LOADER.done()){ gn11aDone = true; startGn11bLoop(); window.__dataGrew(); maybeFinish(); }
+    else gn11aTimer = setTimeout(loadStep11a, 40);
+  }
+  window.__gn11aReady = function(){ startGn11aLoop(); };
+  window.__gn11aChunk = function(){ startGn11aLoop(); };
+  window.__gn11aDone = function(){
+    if(typeof GN11A_LOADER!=="undefined" && GN11A_LOADER) GN11A_LOADER.setComplete();
+    startGn11aLoop();
+  };
+  /* 第十一批后半（GN11B）展开：等第十一批前半展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn11bBatches = 0;
+  function startGn11bLoop(){
+    if(gn11bTimer) return;
+    if(typeof GN11B_LOADER==="undefined" || !GN11B_LOADER) return;
+    gn11bTimer = setTimeout(loadStep11b, 40);
+  }
+  function loadStep11b(){
+    gn11bTimer = null;
+    if(!gn11aDone){ gn11bTimer = setTimeout(loadStep11b, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step11b", function(){ if(!gn11bTimer) gn11bTimer = setTimeout(loadStep11b, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN11B_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn11bBatches++;
+      if(gn11bBatches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN11B_LOADER.done()){ gn11bDone = true; startGn12aLoop(); window.__dataGrew(); maybeFinish(); }
+    else gn11bTimer = setTimeout(loadStep11b, 40);
+  }
+  window.__gn11bReady = function(){ startGn11bLoop(); };
+  window.__gn11bChunk = function(){ startGn11bLoop(); };
+  window.__gn11bDone = function(){
+    if(typeof GN11B_LOADER!=="undefined" && GN11B_LOADER) GN11B_LOADER.setComplete();
+    startGn11bLoop();
+  };
+  /* 第十二批前半（GN12A）展开：等第十一批后半展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn12aBatches = 0;
+  function startGn12aLoop(){
+    if(gn12aTimer) return;
+    if(typeof GN12A_LOADER==="undefined" || !GN12A_LOADER) return;
+    gn12aTimer = setTimeout(loadStep12a, 40);
+  }
+  function loadStep12a(){
+    gn12aTimer = null;
+    if(!gn11bDone){ gn12aTimer = setTimeout(loadStep12a, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step12a", function(){ if(!gn12aTimer) gn12aTimer = setTimeout(loadStep12a, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN12A_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn12aBatches++;
+      if(gn12aBatches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN12A_LOADER.done()){ gn12aDone = true; startGn12bLoop(); window.__dataGrew(); maybeFinish(); }
+    else gn12aTimer = setTimeout(loadStep12a, 40);
+  }
+  window.__gn12aReady = function(){ startGn12aLoop(); };
+  window.__gn12aChunk = function(){ startGn12aLoop(); };
+  window.__gn12aDone = function(){
+    if(typeof GN12A_LOADER!=="undefined" && GN12A_LOADER) GN12A_LOADER.setComplete();
+    startGn12aLoop();
+  };
+  /* 第十二批后半（GN12B）展开：等第十二批前半展开完再开始；量大，每批只刷顶部加载数字，每 25 批整体刷新一次 */
+  var gn12bBatches = 0;
+  function startGn12bLoop(){
+    if(gn12bTimer) return;
+    if(typeof GN12B_LOADER==="undefined" || !GN12B_LOADER) return;
+    gn12bTimer = setTimeout(loadStep12b, 40);
+  }
+  function loadStep12b(){
+    gn12bTimer = null;
+    if(!gn12aDone){ gn12bTimer = setTimeout(loadStep12b, 80); return; }
+    if(window.__pickerGate && window.__pickerGate.shouldHold()){
+      window.__pickerGate.hold("step12b", function(){ if(!gn12bTimer) gn12bTimer = setTimeout(loadStep12b, 40); });
+      return;
+    }
+    var before = PROMPTS.length;
+    GN12B_LOADER.expandBatch(2000);
+    if(PROMPTS.length !== before){
+      gn12bBatches++;
+      if(gn12bBatches % 25 === 0) window.__dataGrew();
+      else paintLoadProgress();
+    }
+    if(GN12B_LOADER.done()){ gn12bDone = true; window.__dataGrew(); maybeFinish(); }
+    else gn12bTimer = setTimeout(loadStep12b, 40);
+  }
+  window.__gn12bReady = function(){ startGn12bLoop(); };
+  window.__gn12bChunk = function(){ startGn12bLoop(); };
+  window.__gn12bDone = function(){
+    if(typeof GN12B_LOADER!=="undefined" && GN12B_LOADER) GN12B_LOADER.setComplete();
+    startGn12bLoop();
   };
   if(typeof GN_LOADER!=="undefined" && GN_LOADER) window.__gnReady();
   else paintLoadProgress();
@@ -712,80 +1442,216 @@ function startApp(){
 <script>
 /* 数据分块加载：先下第一块就渲染，后面的块逐个到达、逐个并入；每块带版本号，避免旧缓存 */
 (function(){
+  /* 分块全部放在 48 个拆库里，用 jsDelivr 取：按文件名查下面这张表，找到它在几号库，拼成 cdn.jsdelivr.net 链接 */
+  var __CDN_RANGES = {"core-":[[1,9,1]],"gn-":[[1,7,1]],"gn10a-":[[1,220,34],[221,467,35],[468,563,36]],"gn10a-d":[[1,4,34]],"gn10b-":[[1,146,36],[147,388,37],[389,564,38]],"gn10b-d":[[1,4,36]],"gn11a-":[[1,66,38],[67,313,39],[314,560,40],[561,563,41]],"gn11a-d":[[1,4,38]],"gn11b-":[[1,242,41],[243,489,42],[490,582,43]],"gn11b-d":[[1,4,41]],"gn12a-":[[1,150,43],[151,393,44],[394,561,45]],"gn12a-d":[[1,4,43]],"gn12b-":[[1,74,45],[75,317,46],[318,560,47],[561,572,48]],"gn12b-d":[[1,4,45]],"gn2-":[[1,64,1]],"gn2-d":[[1,7,1]],"gn3-":[[1,159,1],[160,404,2],[405,595,3]],"gn3-d":[[1,4,1]],"gn4-":[[1,55,3],[56,307,4],[308,559,5],[560,811,6],[812,949,7]],"gn4-d":[[1,3,3]],"gn5-":[[1,109,7],[110,352,8],[353,595,9],[596,838,10],[839,1081,11],[1082,1324,12]],"gn5-d":[[1,4,7]],"gn6-":[[1,237,13],[238,476,14],[477,715,15],[716,954,16],[955,1193,17],[1194,1288,18]],"gn6-d":[[1,4,13]],"gn7-":[[1,143,18],[144,382,19],[383,621,20],[622,860,21],[861,1099,22],[1100,1272,23]],"gn7-d":[[1,4,18]],"gn8-":[[1,66,23],[67,305,24],[306,544,25],[545,783,26],[784,1022,27],[1023,1261,28],[1262,1275,29]],"gn8-d":[[1,3,23]],"gn9a-":[[1,224,29],[225,463,30],[464,627,31]],"gn9a-d":[[1,4,29]],"gn9b-":[[1,73,31],[74,311,32],[312,549,33],[550,574,34]],"gn9b-d":[[1,4,31]]};
+  function cdnFile(name){
+    var m = name.match(/^(.+?)(\d+)\.js$/);
+    if(!m) throw new Error("bad chunk name " + name);
+    var ranges = __CDN_RANGES[m[1]];
+    if(!ranges) throw new Error("no cdn range for " + m[1]);
+    var n = parseInt(m[2], 10);
+    for(var i=0;i<ranges.length;i++){
+      if(n>=ranges[i][0] && n<=ranges[i][1]){
+        var r = ranges[i][2];
+        return "https://cdn.jsdelivr.net/gh/201114xuqiuxu-eng/muse-video-prompts-"
+          + ("0"+r).slice(-2) + "@main/assets/" + name;
+      }
+    }
+    throw new Error("chunk out of range " + name);
+  }
+  window.cdnFile = cdnFile;
   var V = "?v=6";
   var CORE = [
-    "assets/core-1.js",
-    "assets/core-2.js",
-    "assets/core-3.js",
-    "assets/core-4.js",
-    "assets/core-5.js",
-    "assets/core-6.js",
-    "assets/core-7.js",
-    "assets/core-8.js",
-    "assets/core-9.js"
+    cdnFile("core-1.js"),
+    cdnFile("core-2.js"),
+    cdnFile("core-3.js"),
+    cdnFile("core-4.js"),
+    cdnFile("core-5.js"),
+    cdnFile("core-6.js"),
+    cdnFile("core-7.js"),
+    cdnFile("core-8.js"),
+    cdnFile("core-9.js")
   ];
   var GN = [
-    "assets/gn-1.js",
-    "assets/gn-2.js",
-    "assets/gn-3.js",
-    "assets/gn-4.js",
-    "assets/gn-5.js",
-    "assets/gn-6.js",
-    "assets/gn-7.js"
+    cdnFile("gn-1.js"),
+    cdnFile("gn-2.js"),
+    cdnFile("gn-3.js"),
+    cdnFile("gn-4.js"),
+    cdnFile("gn-5.js"),
+    cdnFile("gn-6.js"),
+    cdnFile("gn-7.js")
   ];
   var V2 = "?v=7";
   var GN2D = [
-    "assets/gn2-d1.js",
-    "assets/gn2-d2.js",
-    "assets/gn2-d3.js",
-    "assets/gn2-d4.js",
-    "assets/gn2-d5.js",
-    "assets/gn2-d6.js",
-    "assets/gn2-d7.js"
+    cdnFile("gn2-d1.js"),
+    cdnFile("gn2-d2.js"),
+    cdnFile("gn2-d3.js"),
+    cdnFile("gn2-d4.js"),
+    cdnFile("gn2-d5.js"),
+    cdnFile("gn2-d6.js"),
+    cdnFile("gn2-d7.js")
   ];
   var GN2 = [
-    "assets/gn2-1.js","assets/gn2-2.js","assets/gn2-3.js","assets/gn2-4.js",
-    "assets/gn2-5.js","assets/gn2-6.js","assets/gn2-7.js","assets/gn2-8.js",
-    "assets/gn2-9.js","assets/gn2-10.js","assets/gn2-11.js","assets/gn2-12.js",
-    "assets/gn2-13.js","assets/gn2-14.js","assets/gn2-15.js","assets/gn2-16.js",
-    "assets/gn2-17.js","assets/gn2-18.js","assets/gn2-19.js","assets/gn2-20.js",
-    "assets/gn2-21.js","assets/gn2-22.js","assets/gn2-23.js","assets/gn2-24.js",
-    "assets/gn2-25.js","assets/gn2-26.js","assets/gn2-27.js","assets/gn2-28.js",
-    "assets/gn2-29.js","assets/gn2-30.js","assets/gn2-31.js","assets/gn2-32.js",
-    "assets/gn2-33.js","assets/gn2-34.js","assets/gn2-35.js","assets/gn2-36.js",
-    "assets/gn2-37.js","assets/gn2-38.js","assets/gn2-39.js","assets/gn2-40.js",
-    "assets/gn2-41.js","assets/gn2-42.js","assets/gn2-43.js","assets/gn2-44.js",
-    "assets/gn2-45.js","assets/gn2-46.js","assets/gn2-47.js","assets/gn2-48.js",
-    "assets/gn2-49.js","assets/gn2-50.js","assets/gn2-51.js","assets/gn2-52.js",
-    "assets/gn2-53.js","assets/gn2-54.js","assets/gn2-55.js","assets/gn2-56.js",
-    "assets/gn2-57.js","assets/gn2-58.js","assets/gn2-59.js","assets/gn2-60.js",
-    "assets/gn2-61.js","assets/gn2-62.js","assets/gn2-63.js","assets/gn2-64.js"
+    cdnFile("gn2-1.js"),cdnFile("gn2-2.js"),cdnFile("gn2-3.js"),cdnFile("gn2-4.js"),
+    cdnFile("gn2-5.js"),cdnFile("gn2-6.js"),cdnFile("gn2-7.js"),cdnFile("gn2-8.js"),
+    cdnFile("gn2-9.js"),cdnFile("gn2-10.js"),cdnFile("gn2-11.js"),cdnFile("gn2-12.js"),
+    cdnFile("gn2-13.js"),cdnFile("gn2-14.js"),cdnFile("gn2-15.js"),cdnFile("gn2-16.js"),
+    cdnFile("gn2-17.js"),cdnFile("gn2-18.js"),cdnFile("gn2-19.js"),cdnFile("gn2-20.js"),
+    cdnFile("gn2-21.js"),cdnFile("gn2-22.js"),cdnFile("gn2-23.js"),cdnFile("gn2-24.js"),
+    cdnFile("gn2-25.js"),cdnFile("gn2-26.js"),cdnFile("gn2-27.js"),cdnFile("gn2-28.js"),
+    cdnFile("gn2-29.js"),cdnFile("gn2-30.js"),cdnFile("gn2-31.js"),cdnFile("gn2-32.js"),
+    cdnFile("gn2-33.js"),cdnFile("gn2-34.js"),cdnFile("gn2-35.js"),cdnFile("gn2-36.js"),
+    cdnFile("gn2-37.js"),cdnFile("gn2-38.js"),cdnFile("gn2-39.js"),cdnFile("gn2-40.js"),
+    cdnFile("gn2-41.js"),cdnFile("gn2-42.js"),cdnFile("gn2-43.js"),cdnFile("gn2-44.js"),
+    cdnFile("gn2-45.js"),cdnFile("gn2-46.js"),cdnFile("gn2-47.js"),cdnFile("gn2-48.js"),
+    cdnFile("gn2-49.js"),cdnFile("gn2-50.js"),cdnFile("gn2-51.js"),cdnFile("gn2-52.js"),
+    cdnFile("gn2-53.js"),cdnFile("gn2-54.js"),cdnFile("gn2-55.js"),cdnFile("gn2-56.js"),
+    cdnFile("gn2-57.js"),cdnFile("gn2-58.js"),cdnFile("gn2-59.js"),cdnFile("gn2-60.js"),
+    cdnFile("gn2-61.js"),cdnFile("gn2-62.js"),cdnFile("gn2-63.js"),cdnFile("gn2-64.js")
   ];
   var V3 = "?v=8";
   var GN3D = [];
-  for(var d3=1; d3<=4; d3++) GN3D.push("assets/gn3-d"+d3+".js");
+  for(var d3=1; d3<=4; d3++) GN3D.push(cdnFile("gn3-d"+d3+".js"));
   var GN3 = [];
-  for(var r3=1; r3<=595; r3++) GN3.push("assets/gn3-"+r3+".js");
+  for(var r3=1; r3<=595; r3++) GN3.push(cdnFile("gn3-"+r3+".js"));
   var V4 = "?v=9";
   var GN4D = [
-    "assets/gn4-d1.js",
-    "assets/gn4-d2.js",
-    "assets/gn4-d3.js"
+    cdnFile("gn4-d1.js"),
+    cdnFile("gn4-d2.js"),
+    cdnFile("gn4-d3.js")
   ];
   var GN4 = [];
-  for(var r4=1; r4<=949; r4++) GN4.push("assets/gn4-"+r4+".js");
+  for(var r4=1; r4<=949; r4++) GN4.push(cdnFile("gn4-"+r4+".js"));
   var V5 = "?v=10";
   var GN5D = [];
-  for(var d5=1; d5<=4; d5++) GN5D.push("assets/gn5-d"+d5+".js");
+  for(var d5=1; d5<=4; d5++) GN5D.push(cdnFile("gn5-d"+d5+".js"));
   var GN5 = [];
-  for(var r5=1; r5<=1324; r5++) GN5.push("assets/gn5-"+r5+".js");
+  for(var r5=1; r5<=1324; r5++) GN5.push(cdnFile("gn5-"+r5+".js"));
   var V6 = "?v=11";
   var GN6D = [];
-  for(var d6=1; d6<=4; d6++) GN6D.push("assets/gn6-d"+d6+".js");
+  for(var d6=1; d6<=4; d6++) GN6D.push(cdnFile("gn6-d"+d6+".js"));
   var GN6 = [];
-  for(var r6=1; r6<=1288; r6++) GN6.push("assets/gn6-"+r6+".js");
+  for(var r6=1; r6<=1288; r6++) GN6.push(cdnFile("gn6-"+r6+".js"));
+  var V7 = "?v=12";
+  var GN7D = [];
+  for(var d7=1; d7<=4; d7++) GN7D.push(cdnFile("gn7-d"+d7+".js"));
+  var GN7 = [];
+  for(var r7=1; r7<=1272; r7++) GN7.push(cdnFile("gn7-"+r7+".js"));
+  var V8 = "?v=14";
+  var GN8D = [];
+  for(var d8=1; d8<=3; d8++) GN8D.push(cdnFile("gn8-d"+d8+".js"));
+  var GN8 = [];
+  for(var r8=1; r8<=1275; r8++) GN8.push(cdnFile("gn8-"+r8+".js"));
+  var V9 = "?v=15";
+  var GN9D = [];
+  for(var d9=1; d9<=4; d9++) GN9D.push(cdnFile("gn9a-d"+d9+".js"));
+  var GN9 = [];
+  for(var r9=1; r9<=627; r9++) GN9.push(cdnFile("gn9a-"+r9+".js"));
+  var V9B = "?v=16";
+  var GN9BD = [];
+  for(var d9b=1; d9b<=4; d9b++) GN9BD.push(cdnFile("gn9b-d"+d9b+".js"));
+  var GN9B = [];
+  for(var r9b=1; r9b<=574; r9b++) GN9B.push(cdnFile("gn9b-"+r9b+".js"));
+  var V10A = "?v=17";
+  var GN10AD = [];
+  for(var d10a=1; d10a<=4; d10a++) GN10AD.push(cdnFile("gn10a-d"+d10a+".js"));
+  var GN10A = [];
+  for(var r10a=1; r10a<=563; r10a++) GN10A.push(cdnFile("gn10a-"+r10a+".js"));
+  var V10B = "?v=18";
+  var GN10BD = [];
+  for(var d10b=1; d10b<=4; d10b++) GN10BD.push(cdnFile("gn10b-d"+d10b+".js"));
+  var GN10B = [];
+  for(var r10b=1; r10b<=564; r10b++) GN10B.push(cdnFile("gn10b-"+r10b+".js"));
+  var V11A = "?v=19";
+  var GN11AD = [];
+  for(var d11a=1; d11a<=4; d11a++) GN11AD.push(cdnFile("gn11a-d"+d11a+".js"));
+  var GN11A = [];
+  for(var r11a=1; r11a<=563; r11a++) GN11A.push(cdnFile("gn11a-"+r11a+".js"));
+  var V11B = "?v=20";
+  var GN11BD = [];
+  for(var d11b=1; d11b<=4; d11b++) GN11BD.push(cdnFile("gn11b-d"+d11b+".js"));
+  var GN11B = [];
+  for(var r11b=1; r11b<=582; r11b++) GN11B.push(cdnFile("gn11b-"+r11b+".js"));
+  var V12A = "?v=21";
+  var GN12AD = [];
+  for(var d12a=1; d12a<=4; d12a++) GN12AD.push(cdnFile("gn12a-d"+d12a+".js"));
+  var GN12A = [];
+  for(var r12a=1; r12a<=561; r12a++) GN12A.push(cdnFile("gn12a-"+r12a+".js"));
+  var V12B = "?v=22";
+  var GN12BD = [];
+  for(var d12b=1; d12b<=4; d12b++) GN12BD.push(cdnFile("gn12b-d"+d12b+".js"));
+  var GN12B = [];
+  for(var r12b=1; r12b<=572; r12b++) GN12B.push(cdnFile("gn12b-"+r12b+".js"));
   var retryBtn = document.getElementById("loadretry");
   var started = false, resumeFn = null;
+  /* ---------- 快速打开闸口：快速模式下，已加载数到 50 万就先停住（不是出错），
+     下载链和各批展开循环都到这里登记一个续跑函数；点「加载全部」统一放行，
+     从停住的位置原样续上。选择存 localStorage 的 pickerLoadMode（fast/all，默认 fast）。 ---------- */
+  var FAST_LIMIT = 500000;
+  var gateMode = "fast";
+  try { if(window.localStorage && localStorage.getItem("pickerLoadMode") === "all") gateMode = "all"; } catch(e){}
+  var gateFinished = false, gateHeld = false, gateResumes = {}, seriesSeq = 0;
+  var loadbarEl = document.getElementById("loadbar");
+  var loadtextEl = document.getElementById("loadtext");
+  var pausetextEl = document.getElementById("pausetext");
+  var pausenEl = document.getElementById("pausen");
+  var loadallBtn = document.getElementById("loadall");
+  var modenameEl = document.getElementById("modename");
+  var modetoggleBtn = document.getElementById("modetoggle");
+  function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function gateShouldHold(){
+    return gateMode === "fast" && !gateFinished && PROMPTS.length >= FAST_LIMIT;
+  }
+  function paintGateUI(){
+    if(modenameEl) modenameEl.textContent = gateMode === "all" ? "加载全部（每次打开都加载完 20,000,154 条）" : "快速打开（先加载前 50 万条就能挑）";
+    if(modetoggleBtn) modetoggleBtn.textContent = gateMode === "all" ? "改成快速打开" : "改成加载全部";
+  }
+  function showPausedUI(){
+    if(pausenEl) pausenEl.textContent = fmtN(PROMPTS.length);
+    if(loadtextEl) loadtextEl.hidden = true;
+    if(pausetextEl) pausetextEl.hidden = false;
+    if(loadallBtn) loadallBtn.hidden = false;
+    if(loadbarEl) loadbarEl.classList.add("paused");
+  }
+  function showLoadingUI(){
+    if(loadtextEl) loadtextEl.hidden = false;
+    if(pausetextEl) pausetextEl.hidden = true;
+    if(loadallBtn) loadallBtn.hidden = true;
+    if(loadbarEl) loadbarEl.classList.remove("paused");
+  }
+  function gateHold(key, resumeFn){
+    if(resumeFn && !gateResumes[key]) gateResumes[key] = resumeFn;
+    if(!gateHeld){ gateHeld = true; showPausedUI(); }
+    /* 停住时把统计、分类、结果数整体刷到停住那一刻的真实条数，各处数字对齐 */
+    if(window.__dataGrew) window.__dataGrew();
+  }
+  function gateRelease(){
+    gateMode = "all";
+    try { localStorage.setItem("pickerLoadMode", "all"); } catch(e){}
+    paintGateUI();
+    if(gateHeld){
+      gateHeld = false;
+      showLoadingUI();
+      var rs = gateResumes; gateResumes = {};
+      for(var k in rs) rs[k]();
+    }
+  }
+  function gateSetFast(){
+    gateMode = "fast";
+    try { localStorage.setItem("pickerLoadMode", "fast"); } catch(e){}
+    paintGateUI();
+  }
+  var pickerGate = {
+    shouldHold: gateShouldHold,
+    hold: gateHold,
+    markFinished: function(){ gateFinished = true; }
+  };
+  window.__pickerGate = pickerGate;
+  if(loadallBtn) loadallBtn.addEventListener("click", gateRelease);
+  if(modetoggleBtn) modetoggleBtn.addEventListener("click", function(){
+    if(gateMode === "all") gateSetFast(); else gateRelease();
+  });
+  paintGateUI();
   function loadOne(src, cb, ver){
     var tries = 0;
     (function attempt(){
@@ -802,8 +1668,16 @@ function startApp(){
   }
   function series(list, each, done, ver){
     var i = 0;
+    var gateKey = "series" + (++seriesSeq), gateResume = null;
     (function next(){
       if(i >= list.length){ done(); return; }
+      if(pickerGate.shouldHold()){
+        if(!gateResume){
+          gateResume = function(){ gateResume = null; next(); };
+          pickerGate.hold(gateKey, gateResume);
+        }
+        return;
+      }
       loadOne(list[i], function(err){
         if(err){
           resumeFn = function(){ retryBtn.hidden = true; next(); };
@@ -856,6 +1730,87 @@ function startApp(){
                           if(window.__gn6Chunk) window.__gn6Chunk();
                         }, function(){
                           if(window.__gn6Done) window.__gn6Done();
+                          series(GN7D, null, function(){
+                            if(window.__gn7Ready) window.__gn7Ready();
+                            series(GN7, function(){
+                              if(window.__gn7Chunk) window.__gn7Chunk();
+                            }, function(){
+                              if(window.__gn7Done) window.__gn7Done();
+                              series(GN8D, null, function(){
+                                if(window.__gn8Ready) window.__gn8Ready();
+                                series(GN8, function(){
+                                  if(window.__gn8Chunk) window.__gn8Chunk();
+                                }, function(){
+                                  if(window.__gn8Done) window.__gn8Done();
+                                  series(GN9D, null, function(){
+                                    if(window.__gn9Ready) window.__gn9Ready();
+                                    series(GN9, function(){
+                                      if(window.__gn9Chunk) window.__gn9Chunk();
+                                    }, function(){
+                                      if(window.__gn9Done) window.__gn9Done();
+                                      series(GN9BD, null, function(){
+                                        if(window.__gn9bReady) window.__gn9bReady();
+                                        series(GN9B, function(){
+                                          if(window.__gn9bChunk) window.__gn9bChunk();
+                                        }, function(){
+                                          if(window.__gn9bDone) window.__gn9bDone();
+                                          series(GN10AD, null, function(){
+                                            if(window.__gn10aReady) window.__gn10aReady();
+                                            series(GN10A, function(){
+                                              if(window.__gn10aChunk) window.__gn10aChunk();
+                                            }, function(){
+                                              if(window.__gn10aDone) window.__gn10aDone();
+                                              series(GN10BD, null, function(){
+                                                if(window.__gn10bReady) window.__gn10bReady();
+                                                series(GN10B, function(){
+                                                  if(window.__gn10bChunk) window.__gn10bChunk();
+                                                }, function(){
+                                                  if(window.__gn10bDone) window.__gn10bDone();
+                                                  series(GN11AD, null, function(){
+                                                    if(window.__gn11aReady) window.__gn11aReady();
+                                                    series(GN11A, function(){
+                                                      if(window.__gn11aChunk) window.__gn11aChunk();
+                                                    }, function(){
+                                                      if(window.__gn11aDone) window.__gn11aDone();
+                                                      series(GN11BD, null, function(){
+                                                        if(window.__gn11bReady) window.__gn11bReady();
+                                                        series(GN11B, function(){
+                                                          if(window.__gn11bChunk) window.__gn11bChunk();
+                                                        }, function(){
+                                                          if(window.__gn11bDone) window.__gn11bDone();
+                                                          series(GN12AD, null, function(){
+                                                            if(window.__gn12aReady) window.__gn12aReady();
+                                                            series(GN12A, function(){
+                                                              if(window.__gn12aChunk) window.__gn12aChunk();
+                                                            }, function(){
+                                                              if(window.__gn12aDone) window.__gn12aDone();
+                                                              series(GN12BD, null, function(){
+                                                                if(window.__gn12bReady) window.__gn12bReady();
+                                                                series(GN12B, function(){
+                                                                  if(window.__gn12bChunk) window.__gn12bChunk();
+                                                                }, function(){
+                                                                  if(window.__gn12bDone) window.__gn12bDone();
+                                                                  
+                                                                }, V12B);
+                                                              }, V12B);
+                                                            }, V12A);
+                                                          }, V12A);
+                                                        }, V11B);
+                                                      }, V11B);
+                                                    }, V11A);
+                                                  }, V11A);
+                                                }, V10B);
+                                              }, V10B);
+                                            }, V10A);
+                                          }, V10A);
+                                        }, V9B);
+                                      }, V9B);
+                                    }, V9);
+                                  }, V9);
+                                }, V8);
+                              }, V8);
+                            }, V7);
+                          }, V7);
                         }, V6);
                       }, V6);
                     }, V5);
@@ -870,5 +1825,227 @@ function startApp(){
   });
 })();
 </script>
+
+<script>
+/* ---------- 下载全部：不用等挑选页加载完，点下载就直接开始下 ----------
+   做法：页面里藏一个看不见的 iframe，按批次把 jsDelivr 上的分块文件
+   依次装进 iframe（和挑选页用的同一套解码器，解出来的提示词一模一样），
+   边解边写进你选的文件夹/文件里。全部约 12.7GB，请留好空间和时间。 */
+(function(){
+  "use strict";
+  var GROUPS = [{"key":"core","label":"精选 914 条","total":914,"kind":"json","dPrefix":null,"dCount":0,"rPrefix":"core-","rCount":9},{"key":"gn","label":"第 1 批","total":15240,"kind":"rows","loader":"GN_LOADER","rows":"GN_ROWS","dPrefix":null,"dCount":0,"rPrefix":"gn-","rCount":7},{"key":"gn2","label":"第 2 批","total":200000,"kind":"rows","loader":"GN2_LOADER","rows":"GN2_ROWS","dPrefix":"gn2-d","dCount":7,"rPrefix":"gn2-","rCount":64},{"key":"gn3","label":"第 3 批","total":1784000,"kind":"rows","loader":"GN3_LOADER","rows":"GN3_ROWS","dPrefix":"gn3-d","dCount":4,"rPrefix":"gn3-","rCount":595},{"key":"gn4","label":"第 4 批","total":2000000,"kind":"rows","loader":"GN4_LOADER","rows":"GN4_ROWS","dPrefix":"gn4-d","dCount":3,"rPrefix":"gn4-","rCount":949},{"key":"gn5","label":"第 5 批","total":2000000,"kind":"rows","loader":"GN5_LOADER","rows":"GN5_ROWS","dPrefix":"gn5-d","dCount":4,"rPrefix":"gn5-","rCount":1324},{"key":"gn6","label":"第 6 批","total":2000000,"kind":"rows","loader":"GN6_LOADER","rows":"GN6_ROWS","dPrefix":"gn6-d","dCount":4,"rPrefix":"gn6-","rCount":1288},{"key":"gn7","label":"第 7 批","total":2000000,"kind":"rows","loader":"GN7_LOADER","rows":"GN7_ROWS","dPrefix":"gn7-d","dCount":4,"rPrefix":"gn7-","rCount":1272},{"key":"gn8","label":"第 8 批","total":2000000,"kind":"rows","loader":"GN8_LOADER","rows":"GN8_ROWS","dPrefix":"gn8-d","dCount":3,"rPrefix":"gn8-","rCount":1275},{"key":"gn9a","label":"第 9 批前半","total":1000000,"kind":"rows","loader":"GN9_LOADER","rows":"GN9_ROWS","dPrefix":"gn9a-d","dCount":4,"rPrefix":"gn9a-","rCount":627},{"key":"gn9b","label":"第 9 批后半","total":1000000,"kind":"rows","loader":"GN9B_LOADER","rows":"GN9B_ROWS","dPrefix":"gn9b-d","dCount":4,"rPrefix":"gn9b-","rCount":574},{"key":"gn10a","label":"第 10 批前半","total":1000000,"kind":"rows","loader":"GN10A_LOADER","rows":"GN10A_ROWS","dPrefix":"gn10a-d","dCount":4,"rPrefix":"gn10a-","rCount":563},{"key":"gn10b","label":"第 10 批后半","total":1000000,"kind":"rows","loader":"GN10B_LOADER","rows":"GN10B_ROWS","dPrefix":"gn10b-d","dCount":4,"rPrefix":"gn10b-","rCount":564},{"key":"gn11a","label":"第 11 批前半","total":1000000,"kind":"rows","loader":"GN11A_LOADER","rows":"GN11A_ROWS","dPrefix":"gn11a-d","dCount":4,"rPrefix":"gn11a-","rCount":563},{"key":"gn11b","label":"第 11 批后半","total":1000000,"kind":"rows","loader":"GN11B_LOADER","rows":"GN11B_ROWS","dPrefix":"gn11b-d","dCount":4,"rPrefix":"gn11b-","rCount":582},{"key":"gn12a","label":"第 12 批前半","total":1000000,"kind":"rows","loader":"GN12A_LOADER","rows":"GN12A_ROWS","dPrefix":"gn12a-d","dCount":4,"rPrefix":"gn12a-","rCount":561},{"key":"gn12b","label":"第 12 批后半","total":1000000,"kind":"rows","loader":"GN12B_LOADER","rows":"GN12B_ROWS","dPrefix":"gn12b-d","dCount":4,"rPrefix":"gn12b-","rCount":572}];
+  var CDN = window.cdnFile;
+  var $ = function(id){ return document.getElementById(id); };
+  var dlPanel = $("dlpanel"), dlList = $("dllist"),
+      dlStatus = $("dlstatus"), dlAllBtn = $("dlall"),
+      dlAllBtn2 = $("dlall2"), dlToggle = $("dltoggle"),
+      dlCancelBtn = $("dlcancel");
+  var cancelled = false, busy = false, curWriter = null, finished = false;
+  var enc = new TextEncoder();
+  function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function fmtMB(n){
+    if(n >= 1073741824) return (n/1073741824).toFixed(1) + " GB";
+    if(n >= 1048576) return (n/1048576).toFixed(n >= 104857600 ? 0 : 1) + " MB";
+    return Math.max(1, Math.round(n/1024)) + " KB";
+  }
+  function fileName(g){ return "提示词库-" + g.label + ".txt"; }
+  function groupFiles(g){
+    var out = [], i;
+    if(g.dPrefix){ for(i=1;i<=g.dCount;i++) out.push(g.dPrefix+i+".js"); }
+    for(i=1;i<=g.rCount;i++) out.push(g.rPrefix+i+".js");
+    return out;
+  }
+  function sandbox(){
+    var f = $("dlsandbox");
+    if(!f){
+      f = document.createElement("iframe");
+      f.id = "dlsandbox";
+      f.style.display = "none";
+      f.setAttribute("aria-hidden", "true");
+      f.tabIndex = -1;
+      document.body.appendChild(f);
+    }
+    var W = f.contentWindow;
+    W.PROMPTS = [];
+    return W;
+  }
+  function loadChunk(W, url){
+    return new Promise(function(resolve, reject){
+      var tries = 0;
+      (function attempt(){
+        tries++;
+        var s = W.document.createElement("script");
+        s.src = url;
+        s.async = false;
+        s.onload = function(){ resolve(); };
+        s.onerror = function(){
+          if(tries < 5){ setTimeout(attempt, 700*tries); }
+          else { reject(new Error("分块加载失败：" + url)); }
+        };
+        W.document.head.appendChild(s);
+      })();
+    });
+  }
+  function drainTo(W, writer, state){
+    var arr = W.PROMPTS;
+    if(!arr || !arr.length) return Promise.resolve();
+    var parts = [], i, p;
+    for(i=0;i<arr.length;i++){
+      p = arr[i];
+      parts.push("[" + p.id + "]\n" + p.text + "\n\n");
+      state.prompts++;
+    }
+    arr.length = 0;
+    var buf = enc.encode(parts.join(""));
+    state.bytes += buf.length;
+    return writer.write(buf);
+  }
+  async function runGroup(g, writer, state, onProgress){
+    var W = sandbox();
+    W.PROMPTS = [];
+    var files = groupFiles(g), fi, L, guard, before;
+    for(fi=0; fi<files.length; fi++){
+      if(cancelled) throw new Error("cancelled");
+      await loadChunk(W, CDN(files[fi]));
+      state.files++;
+      onProgress();
+      if(g.kind === "json"){
+        await drainTo(W, writer, state);
+      } else {
+        L = W[g.loader];
+        if(L){
+          guard = 0;
+          while(guard++ < 400){
+            before = L.loaded();
+            L.expandBatch(5000);
+            await drainTo(W, writer, state);
+            if(L.loaded() === before) break;
+          }
+        }
+      }
+    }
+    if(g.kind !== "json"){
+      L = W[g.loader];
+      if(!L) throw new Error(g.label + " 的解码器没有加载出来");
+      if(L.setComplete) L.setComplete();
+      guard = 0;
+      while(guard++ < 20000){
+        before = L.loaded();
+        L.expandBatch(100000);
+        await drainTo(W, writer, state);
+        if(L.loaded() === before) break;
+      }
+      if(L.loaded() < g.total) throw new Error(g.label + " 只解出了 " + fmtN(L.loaded()) + " / " + fmtN(g.total) + " 条");
+    }
+    W.PROMPTS = [];
+  }
+  function setStatus(msg){ dlStatus.textContent = msg; }
+  function setBusy(b){
+    busy = b;
+    dlCancelBtn.hidden = !b;
+    [dlAllBtn, dlAllBtn2].forEach(function(btn){ if(btn) btn.disabled = b; });
+    dlList.querySelectorAll("button").forEach(function(btn){ btn.disabled = b; });
+  }
+  async function finishWriter(){
+    if(curWriter && !finished){
+      try{ await curWriter.abort(); }catch(e){}
+    }
+    curWriter = null; finished = false;
+  }
+  async function downloadOne(g){
+    if(busy) return;
+    if(!window.showSaveFilePicker){
+      setStatus("当前浏览器不支持直接存文件（需要 Chrome 或 Edge）。请用 Chrome/Edge 打开本页再下载。");
+      return;
+    }
+    cancelled = false;
+    setBusy(true);
+    var state = { files: 0, prompts: 0, bytes: 0 };
+    var totalFiles = groupFiles(g).length;
+    try{
+      var handle = await window.showSaveFilePicker({
+        suggestedName: fileName(g),
+        types: [{ description: "文本文件", accept: { "text/plain": [".txt"] } }]
+      });
+      curWriter = await handle.createWritable();
+      var onProgress = function(){
+        setStatus("正在下「" + g.label + "」：分块 " + state.files + "/" + totalFiles +
+          "，已写 " + fmtN(state.prompts) + " 条（" + fmtMB(state.bytes) + "），请保持页面打开…");
+      };
+      await runGroup(g, curWriter, state, onProgress);
+      await curWriter.close();
+      finished = true;
+      setStatus("下好了：「" + fileName(g) + "」，共 " + fmtN(state.prompts) + " 条提示词（" + fmtMB(state.bytes) + "），直接打开就能看。");
+    }catch(e){
+      if(e && (e.name === "AbortError" || e.message === "cancelled")){
+        setStatus("已取消下载。");
+      }else{
+        setStatus("下载出错：" + (e && e.message ? e.message : e) + "。可以再点一次重试。");
+      }
+    }finally{
+      await finishWriter();
+      setBusy(false);
+    }
+  }
+  async function downloadAll(){
+    if(busy) return;
+    if(!window.showDirectoryPicker){
+      setStatus("当前浏览器不支持一次存多个文件（需要 Chrome 或 Edge）。请用 Chrome/Edge 打开本页再下载；或者点下面某一批，逐个下。");
+      dlPanel.hidden = false;
+      return;
+    }
+    cancelled = false;
+    setBusy(true);
+    var totalFiles = 0, gi;
+    for(gi=0; gi<GROUPS.length; gi++) totalFiles += groupFiles(GROUPS[gi]).length;
+    var state = { files: 0, prompts: 0, bytes: 0 };
+    try{
+      var dir = await window.showDirectoryPicker();
+      for(gi=0; gi<GROUPS.length; gi++){
+        if(cancelled) throw new Error("cancelled");
+        var g = GROUPS[gi];
+        var fh = await dir.getFileHandle(fileName(g), { create: true });
+        curWriter = await fh.createWritable();
+        var gf = groupFiles(g).length;
+        var baseFiles = state.files;
+        var onProgress = function(){
+          setStatus("正在下全部：[" + g.label + "] 分块 " + (state.files - baseFiles) + "/" + gf +
+            "，已写 " + fmtN(state.prompts) + " 条（" + fmtMB(state.bytes) + "），共 17 个文件，请保持页面打开…");
+        };
+        await runGroup(g, curWriter, state, onProgress);
+        await curWriter.close();
+        finished = true;
+        curWriter = null; finished = false;
+        setStatus("已存好 " + (gi+1) + "/17：「" + fileName(g) + "」（" + fmtN(g.total) + " 条）。继续下一批…");
+      }
+      setStatus("全部下好了：17 个 .txt 文件，共 " + fmtN(state.prompts) + " 条提示词（" + fmtMB(state.bytes) + "），直接打开就能看。");
+    }catch(e){
+      if(e && (e.name === "AbortError" || e.message === "cancelled")){
+        setStatus("已取消下载（之前存好的文件还在你选的文件夹里）。");
+      }else{
+        setStatus("下载出错：" + (e && e.message ? e.message : e) + "。已存好的批次不受影响，再点一次会从出错的那批重新开始。");
+      }
+    }finally{
+      await finishWriter();
+      setBusy(false);
+    }
+  }
+  dlAllBtn.addEventListener("click", function(){ dlPanel.hidden = false; downloadAll(); });
+  if(dlAllBtn2) dlAllBtn2.addEventListener("click", downloadAll);
+  dlToggle.addEventListener("click", function(){ dlPanel.hidden = !dlPanel.hidden; });
+  dlCancelBtn.addEventListener("click", function(){ cancelled = true; setStatus("正在取消…"); });
+  dlList.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("button[data-group]") : null;
+    if(!btn) return;
+    var g = null;
+    for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i].key === btn.getAttribute("data-group")){ g = GROUPS[i]; break; } }
+    if(g){ dlPanel.hidden = false; downloadOne(g); }
+  });
+  if(!window.showSaveFilePicker){
+    setStatus("提示：当前浏览器不支持直接存文件，请用 Chrome 或 Edge 打开本页再下载。");
+  }
+})();
+</script>
+
 </body>
 </html>

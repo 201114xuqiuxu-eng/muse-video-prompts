@@ -257,8 +257,8 @@
   </header>
   <section class="dlpanel" id="dlpanel" hidden aria-label="下载全部提示词">
     <h2>下载全部提示词</h2>
-    <p class="dlnote">点「下载全部」会让你选一个文件夹，17 个 .txt 文件会依次存进去（每个文件是一批的全部提示词全文，每条前面带编号，直接能打开）。也可以只下其中一批。下载是边下边存，不用等挑选页加载完；但全部 约 12.7 GB，需要时间，请保持页面打开。需要支持边下边存的浏览器（Chrome、Edge）；Safari 或微信里打开的，请用 Chrome 再打开本页。</p>
-    <p><button class="dlbtn" id="dlall2" type="button">下载全部（选一个文件夹）</button></p>
+    <p class="dlnote">点「下载全部」就开始下，17 个 .txt 文件会一个接一个存到手机/电脑的下载文件夹里（每个文件是一批的全部提示词全文，每条前面带编号，直接能打开）。也可以只下其中一批。下载不用等挑选页加载完，但全部 约 12.7 GB，需要时间，请保持页面打开、最好用 WiFi；如果浏览器问你是否允许多次下载，请点允许。手机和电脑浏览器都能用。</p>
+    <p><button class="dlbtn" id="dlall2" type="button">下载全部</button></p>
     <div id="dllist">
       <div class="dlrow"><span class="nm">精选 914 条</span><span class="sz">914 条 · 约 914 KB</span><button type="button" data-group="core">下载</button></div>
       <div class="dlrow"><span class="nm">第 1 批</span><span class="sz">15,240 条 · 约 10 MB</span><button type="button" data-group="gn">下载</button></div>
@@ -1830,7 +1830,8 @@ function startApp(){
 /* ---------- 下载全部：不用等挑选页加载完，点下载就直接开始下 ----------
    做法：页面里藏一个看不见的 iframe，按批次把 jsDelivr 上的分块文件
    依次装进 iframe（和挑选页用的同一套解码器，解出来的提示词一模一样），
-   边解边写进你选的文件夹/文件里。全部约 12.7GB，请留好空间和时间。 */
+   解出来的文字拼成一个 .txt 文件，用浏览器自带的下载存到下载文件夹。
+   全部约 12.7GB，请留好空间和时间。 */
 (function(){
   "use strict";
   var GROUPS = [{"key":"core","label":"精选 914 条","total":914,"kind":"json","dPrefix":null,"dCount":0,"rPrefix":"core-","rCount":9},{"key":"gn","label":"第 1 批","total":15240,"kind":"rows","loader":"GN_LOADER","rows":"GN_ROWS","dPrefix":null,"dCount":0,"rPrefix":"gn-","rCount":7},{"key":"gn2","label":"第 2 批","total":200000,"kind":"rows","loader":"GN2_LOADER","rows":"GN2_ROWS","dPrefix":"gn2-d","dCount":7,"rPrefix":"gn2-","rCount":64},{"key":"gn3","label":"第 3 批","total":1784000,"kind":"rows","loader":"GN3_LOADER","rows":"GN3_ROWS","dPrefix":"gn3-d","dCount":4,"rPrefix":"gn3-","rCount":595},{"key":"gn4","label":"第 4 批","total":2000000,"kind":"rows","loader":"GN4_LOADER","rows":"GN4_ROWS","dPrefix":"gn4-d","dCount":3,"rPrefix":"gn4-","rCount":949},{"key":"gn5","label":"第 5 批","total":2000000,"kind":"rows","loader":"GN5_LOADER","rows":"GN5_ROWS","dPrefix":"gn5-d","dCount":4,"rPrefix":"gn5-","rCount":1324},{"key":"gn6","label":"第 6 批","total":2000000,"kind":"rows","loader":"GN6_LOADER","rows":"GN6_ROWS","dPrefix":"gn6-d","dCount":4,"rPrefix":"gn6-","rCount":1288},{"key":"gn7","label":"第 7 批","total":2000000,"kind":"rows","loader":"GN7_LOADER","rows":"GN7_ROWS","dPrefix":"gn7-d","dCount":4,"rPrefix":"gn7-","rCount":1272},{"key":"gn8","label":"第 8 批","total":2000000,"kind":"rows","loader":"GN8_LOADER","rows":"GN8_ROWS","dPrefix":"gn8-d","dCount":3,"rPrefix":"gn8-","rCount":1275},{"key":"gn9a","label":"第 9 批前半","total":1000000,"kind":"rows","loader":"GN9_LOADER","rows":"GN9_ROWS","dPrefix":"gn9a-d","dCount":4,"rPrefix":"gn9a-","rCount":627},{"key":"gn9b","label":"第 9 批后半","total":1000000,"kind":"rows","loader":"GN9B_LOADER","rows":"GN9B_ROWS","dPrefix":"gn9b-d","dCount":4,"rPrefix":"gn9b-","rCount":574},{"key":"gn10a","label":"第 10 批前半","total":1000000,"kind":"rows","loader":"GN10A_LOADER","rows":"GN10A_ROWS","dPrefix":"gn10a-d","dCount":4,"rPrefix":"gn10a-","rCount":563},{"key":"gn10b","label":"第 10 批后半","total":1000000,"kind":"rows","loader":"GN10B_LOADER","rows":"GN10B_ROWS","dPrefix":"gn10b-d","dCount":4,"rPrefix":"gn10b-","rCount":564},{"key":"gn11a","label":"第 11 批前半","total":1000000,"kind":"rows","loader":"GN11A_LOADER","rows":"GN11A_ROWS","dPrefix":"gn11a-d","dCount":4,"rPrefix":"gn11a-","rCount":563},{"key":"gn11b","label":"第 11 批后半","total":1000000,"kind":"rows","loader":"GN11B_LOADER","rows":"GN11B_ROWS","dPrefix":"gn11b-d","dCount":4,"rPrefix":"gn11b-","rCount":582},{"key":"gn12a","label":"第 12 批前半","total":1000000,"kind":"rows","loader":"GN12A_LOADER","rows":"GN12A_ROWS","dPrefix":"gn12a-d","dCount":4,"rPrefix":"gn12a-","rCount":561},{"key":"gn12b","label":"第 12 批后半","total":1000000,"kind":"rows","loader":"GN12B_LOADER","rows":"GN12B_ROWS","dPrefix":"gn12b-d","dCount":4,"rPrefix":"gn12b-","rCount":572}];
@@ -1840,7 +1841,7 @@ function startApp(){
       dlStatus = $("dlstatus"), dlAllBtn = $("dlall"),
       dlAllBtn2 = $("dlall2"), dlToggle = $("dltoggle"),
       dlCancelBtn = $("dlcancel");
-  var cancelled = false, busy = false, curWriter = null, finished = false;
+  var cancelled = false, busy = false, resumeFrom = 0;
   var enc = new TextEncoder();
   function fmtN(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function fmtMB(n){
@@ -1886,21 +1887,21 @@ function startApp(){
       })();
     });
   }
-  function drainTo(W, writer, state){
+  function drainTo(W, parts, state){
     var arr = W.PROMPTS;
-    if(!arr || !arr.length) return Promise.resolve();
-    var parts = [], i, p;
+    if(!arr || !arr.length) return;
+    var pieces = [], i, p;
     for(i=0;i<arr.length;i++){
       p = arr[i];
-      parts.push("[" + p.id + "]\n" + p.text + "\n\n");
+      pieces.push("[" + p.id + "]\n" + p.text + "\n\n");
       state.prompts++;
     }
     arr.length = 0;
-    var buf = enc.encode(parts.join(""));
+    var buf = enc.encode(pieces.join(""));
     state.bytes += buf.length;
-    return writer.write(buf);
+    parts.push(buf);
   }
-  async function runGroup(g, writer, state, onProgress){
+  async function runGroup(g, parts, state, onProgress){
     var W = sandbox();
     W.PROMPTS = [];
     var files = groupFiles(g), fi, L, guard, before;
@@ -1910,7 +1911,7 @@ function startApp(){
       state.files++;
       onProgress();
       if(g.kind === "json"){
-        await drainTo(W, writer, state);
+        drainTo(W, parts, state);
       } else {
         L = W[g.loader];
         if(L){
@@ -1918,7 +1919,7 @@ function startApp(){
           while(guard++ < 400){
             before = L.loaded();
             L.expandBatch(5000);
-            await drainTo(W, writer, state);
+            drainTo(W, parts, state);
             if(L.loaded() === before) break;
           }
         }
@@ -1932,13 +1933,25 @@ function startApp(){
       while(guard++ < 20000){
         before = L.loaded();
         L.expandBatch(100000);
-        await drainTo(W, writer, state);
+        drainTo(W, parts, state);
         if(L.loaded() === before) break;
       }
       if(L.loaded() < g.total) throw new Error(g.label + " 只解出了 " + fmtN(L.loaded()) + " / " + fmtN(g.total) + " 条");
     }
     W.PROMPTS = [];
   }
+  function saveBlob(parts, name){
+    var blob = new Blob(parts, {type: "text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+  }
+  function sleep(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
   function setStatus(msg){ dlStatus.textContent = msg; }
   function setBusy(b){
     busy = b;
@@ -1946,36 +1959,21 @@ function startApp(){
     [dlAllBtn, dlAllBtn2].forEach(function(btn){ if(btn) btn.disabled = b; });
     dlList.querySelectorAll("button").forEach(function(btn){ btn.disabled = b; });
   }
-  async function finishWriter(){
-    if(curWriter && !finished){
-      try{ await curWriter.abort(); }catch(e){}
-    }
-    curWriter = null; finished = false;
-  }
   async function downloadOne(g){
     if(busy) return;
-    if(!window.showSaveFilePicker){
-      setStatus("当前浏览器不支持直接存文件（需要 Chrome 或 Edge）。请用 Chrome/Edge 打开本页再下载。");
-      return;
-    }
     cancelled = false;
     setBusy(true);
     var state = { files: 0, prompts: 0, bytes: 0 };
+    var parts = [];
     var totalFiles = groupFiles(g).length;
     try{
-      var handle = await window.showSaveFilePicker({
-        suggestedName: fileName(g),
-        types: [{ description: "文本文件", accept: { "text/plain": [".txt"] } }]
-      });
-      curWriter = await handle.createWritable();
       var onProgress = function(){
         setStatus("正在下「" + g.label + "」：分块 " + state.files + "/" + totalFiles +
-          "，已写 " + fmtN(state.prompts) + " 条（" + fmtMB(state.bytes) + "），请保持页面打开…");
+          "，已解出 " + fmtN(state.prompts) + " 条（" + fmtMB(state.bytes) + "），请保持页面打开…");
       };
-      await runGroup(g, curWriter, state, onProgress);
-      await curWriter.close();
-      finished = true;
-      setStatus("下好了：「" + fileName(g) + "」，共 " + fmtN(state.prompts) + " 条提示词（" + fmtMB(state.bytes) + "），直接打开就能看。");
+      await runGroup(g, parts, state, onProgress);
+      saveBlob(parts, fileName(g));
+      setStatus("已开始下载「" + fileName(g) + "」，共 " + fmtN(state.prompts) + " 条提示词（" + fmtMB(state.bytes) + "）。文件在浏览器的下载文件夹里，直接打开就能看。");
     }catch(e){
       if(e && (e.name === "AbortError" || e.message === "cancelled")){
         setStatus("已取消下载。");
@@ -1983,50 +1981,43 @@ function startApp(){
         setStatus("下载出错：" + (e && e.message ? e.message : e) + "。可以再点一次重试。");
       }
     }finally{
-      await finishWriter();
       setBusy(false);
     }
   }
   async function downloadAll(){
     if(busy) return;
-    if(!window.showDirectoryPicker){
-      setStatus("当前浏览器不支持一次存多个文件（需要 Chrome 或 Edge）。请用 Chrome/Edge 打开本页再下载；或者点下面某一批，逐个下。");
-      dlPanel.hidden = false;
-      return;
-    }
     cancelled = false;
     setBusy(true);
     var totalFiles = 0, gi;
     for(gi=0; gi<GROUPS.length; gi++) totalFiles += groupFiles(GROUPS[gi]).length;
     var state = { files: 0, prompts: 0, bytes: 0 };
     try{
-      var dir = await window.showDirectoryPicker();
-      for(gi=0; gi<GROUPS.length; gi++){
+      for(gi=resumeFrom; gi<GROUPS.length; gi++){
         if(cancelled) throw new Error("cancelled");
         var g = GROUPS[gi];
-        var fh = await dir.getFileHandle(fileName(g), { create: true });
-        curWriter = await fh.createWritable();
+        var parts = [];
         var gf = groupFiles(g).length;
         var baseFiles = state.files;
         var onProgress = function(){
-          setStatus("正在下全部：[" + g.label + "] 分块 " + (state.files - baseFiles) + "/" + gf +
-            "，已写 " + fmtN(state.prompts) + " 条（" + fmtMB(state.bytes) + "），共 17 个文件，请保持页面打开…");
+          setStatus("正在下全部：第 " + (gi+1) + "/17「" + g.label + "」：分块 " + (state.files - baseFiles) + "/" + gf +
+            "，已解出 " + fmtN(state.prompts) + " 条（" + fmtMB(state.bytes) + "），请保持页面打开…");
         };
-        await runGroup(g, curWriter, state, onProgress);
-        await curWriter.close();
-        finished = true;
-        curWriter = null; finished = false;
-        setStatus("已存好 " + (gi+1) + "/17：「" + fileName(g) + "」（" + fmtN(g.total) + " 条）。继续下一批…");
+        await runGroup(g, parts, state, onProgress);
+        saveBlob(parts, fileName(g));
+        setStatus("已触发第 " + (gi+1) + "/17 个文件「" + fileName(g) + "」的下载（" + fmtN(g.total) + " 条）。正在准备下一批…");
+        if(gi < GROUPS.length - 1) await sleep(1500);
       }
-      setStatus("全部下好了：17 个 .txt 文件，共 " + fmtN(state.prompts) + " 条提示词（" + fmtMB(state.bytes) + "），直接打开就能看。");
+      resumeFrom = 0;
+      setStatus("全部 17 个文件都已开始下载，共 " + fmtN(state.prompts) + " 条提示词（" + fmtMB(state.bytes) + "）。文件在浏览器的下载文件夹里，直接打开就能看。");
     }catch(e){
       if(e && (e.name === "AbortError" || e.message === "cancelled")){
-        setStatus("已取消下载（之前存好的文件还在你选的文件夹里）。");
+        resumeFrom = 0;
+        setStatus("已取消下载（已经开始下的文件不受影响）。");
       }else{
-        setStatus("下载出错：" + (e && e.message ? e.message : e) + "。已存好的批次不受影响，再点一次会从出错的那批重新开始。");
+        resumeFrom = gi;
+        setStatus("下到第 " + (gi+1) + "/17「" + GROUPS[gi].label + "」时出错：" + (e && e.message ? e.message : e) + "。前面已触发的 " + gi + " 个文件不受影响。再点一次上面的下载按钮，会从「" + GROUPS[gi].label + "」这一批继续。");
       }
     }finally{
-      await finishWriter();
       setBusy(false);
     }
   }
@@ -2041,9 +2032,6 @@ function startApp(){
     for(var i=0;i<GROUPS.length;i++){ if(GROUPS[i].key === btn.getAttribute("data-group")){ g = GROUPS[i]; break; } }
     if(g){ dlPanel.hidden = false; downloadOne(g); }
   });
-  if(!window.showSaveFilePicker){
-    setStatus("提示：当前浏览器不支持直接存文件，请用 Chrome 或 Edge 打开本页再下载。");
-  }
 })();
 </script>
 
